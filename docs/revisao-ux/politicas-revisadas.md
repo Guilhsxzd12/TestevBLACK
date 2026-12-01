@@ -1,6 +1,6 @@
 # Políticas Videira — texto revisado para o admin da Shopify
 
-Revisão de 14/11/2026. Nome comercial: Videira Vinhoteca. CNPJ informado pelo responsável: 69.423.008/0001-67. Atendimento público atual: videiravinhoteca@gmail.com e WhatsApp +55 45 99905-6277. Operação exclusivamente online, em Foz do Iguaçu – PR, com entrega no Brasil.
+Revisão de 14/11/2026. Contato atualizado em 01/12/2026. Nome comercial: Videira Vinhoteca. CNPJ informado pelo responsável: 69.423.008/0001-67. Atendimento público atual: videiravinhoteca@gmail.com e WhatsApp +55 45 93618-1162. Operação exclusivamente online, em Foz do Iguaçu – PR, com entrega no Brasil.
 
 **Aplicação:** estes textos estão prontos para substituir os correspondentes no admin da Shopify, após a validação operacional dos pontos listados ao final. O tema não altera as políticas nativas que também aparecem no checkout. Não publicar uma segunda política divergente em uma página alternativa.
 
@@ -8,7 +8,7 @@ Revisão de 14/11/2026. Nome comercial: Videira Vinhoteca. CNPJ informado pelo r
 
 ### Atendimento
 
-Para solicitar atendimento, informe o número do pedido e descreva o ocorrido pelo WhatsApp +55 45 99905-6277 ou e-mail videiravinhoteca@gmail.com. Não é necessário possuir uma conta para comunicar um problema.
+Para solicitar atendimento, informe o número do pedido e descreva o ocorrido pelo WhatsApp +55 45 93618-1162 ou e-mail videiravinhoteca@gmail.com. Não é necessário possuir uma conta para comunicar um problema.
 
 ### Arrependimento
 
@@ -80,6 +80,6 @@ A regra automática já existente foi observada como desconto por quantidade. Re
 
 ## Informações de contato — cadastro institucional
 
-Nome comercial: Videira Vinhoteca. CNPJ: 69.423.008/0001-67. Operação exclusivamente online em Foz do Iguaçu – PR, com entregas no Brasil. E-mail de atendimento atualmente publicado: videiravinhoteca@gmail.com. WhatsApp: +55 45 99905-6277.
+Nome comercial: Videira Vinhoteca. CNPJ: 69.423.008/0001-67. Operação exclusivamente online em Foz do Iguaçu – PR, com entregas no Brasil. E-mail de atendimento atualmente publicado: videiravinhoteca@gmail.com. WhatsApp: +55 45 93618-1162.
 
 Acrescentar razão social e endereço administrativo após a confirmação do responsável. Não preencher esses campos com o endereço ou a identificação de uma empresa usada como referência.

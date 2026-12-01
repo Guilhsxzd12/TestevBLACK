@@ -37,7 +37,7 @@
         "type": "text",
         "id": "whatsapp",
         "label": "WhatsApp (DDD + número, somente dígitos)",
-        "default": "5545999056277"
+        "default": "5545936181162"
       },
       {
         "type": "checkbox",
