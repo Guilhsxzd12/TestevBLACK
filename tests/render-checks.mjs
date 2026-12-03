@@ -12,7 +12,7 @@ for (const type of pages) {
   assert.ok(html.includes('class="zip-header vn-header vm-header"'), type);
   assert.ok(html.includes('name="q"'), type);
   assert.ok(html.includes('id="vn-mobile"'), type);
-  assert.ok(html.includes('instagram.com/videiravinhoteca/'), type);
+  assert.ok(html.includes('instagram.com/videiravinhotecabr/'), type);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, type + ': um título principal');
   assert.equal(html.includes('undefined'), false, type);
   assert.equal(/{[{%]/.test(html.replace(/<script[\s\S]*?<\/script>/g,'')), false, type + ': Liquid não resolvido');

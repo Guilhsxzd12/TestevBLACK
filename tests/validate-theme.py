@@ -53,7 +53,7 @@ css = (root / 'assets/videira-storefront.css').read_text()
 assert css.count('{') == css.count('}'), 'CSS novo com blocos desbalanceados'
 
 assert 'videira.vinhoteca' not in (root / 'sections/videira-footer.liquid').read_text()
-assert 'instagram.com/videiravinhoteca/' in (root / 'sections/videira-footer.liquid').read_text()
+assert 'instagram.com/videiravinhotecabr/' in (root / 'sections/videira-footer.liquid').read_text()
 assert 'videira-storefront.css' in (root / 'layout/theme.liquid').read_text()
 print(f'PASS: {checks} verificações de arquivos, schemas e referências; JSON, assets, cards e Instagram.')
 
