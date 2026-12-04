@@ -26,4 +26,4 @@ November 2026 editorial campaign revision (merchant request to match supplied Mi
 Videira identity update:
 - Boston Angel Regular: exact OpenType font supplied by the merchant; copied unchanged to boston-angel-regular.otf and used for the main headings. No replacement font is presented as Boston Angel.
 - Body/subhead typography: existing Poppins Light (300) and Regular (400) font files, with their existing OFL license.
-- Favicon: merchant's supplied photo 02, converted/resized to 16, 32, 48, 180 and 192 px PNG files without generating or redrawing the brand symbol.
+- Favicon: merchant's latest supplied burgundy Videira leaf; white background removed with image editing, preserving the leaf outline and veins. Transparent PNG output resized to 16, 32, 48, 180 and 192 px.

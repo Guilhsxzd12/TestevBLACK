@@ -381,3 +381,6 @@ html:has(body.storefront.vm-store){background:#fff!important}.storefront.vm-stor
 @media(max-width:760px){.storefront.vm-store .vm-product-card .vm-stock-ribbon{padding:6px 9px;font-size:10px!important;top:8px;left:8px;bottom:auto}}
 
 .storefront.vm-store .vm-kit-card .sf-wine-visual:has(>[data-kit-stock-ribbon]:not([hidden])) .vm-kit-badge{top:45px}
+
+/* Desktop navigation already exposes the full menu. */
+@media(min-width:1024px){.storefront.vm-store .vm-menu-button{display:none}}
