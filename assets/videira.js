@@ -159,14 +159,44 @@
     }
     const age = document.querySelector('[data-age-gate]');
     if (age) {
-      let accepted = false;
-      // A previous visit must not suppress the age question indefinitely.
-      // Keep the answer only for this tab's browsing session.
-      try { accepted = sessionStorage.getItem('videira-age-session-v1') === '1'; } catch {}
-      if (!accepted && !window.Shopify?.designMode) show(age);
+      const choiceKey = 'videira-age-choice-v2', legacyKey = 'videira-age-session-v1';
+      const lifetime = 30 * 24 * 60 * 60 * 1000;
+      const actions = age.querySelector('.age-actions'), denied = age.querySelector('[data-age-denied]');
+      const saveChoice = answer => {
+        const choice = {answer, expiresAt: Date.now() + lifetime};
+        try { localStorage.setItem(choiceKey, JSON.stringify(choice)); } catch {}
+        try { sessionStorage.setItem(choiceKey, JSON.stringify(choice)); sessionStorage.removeItem(legacyKey); } catch {}
+        return choice;
+      };
+      const readChoice = () => {
+        let raw = null;
+        try { raw = localStorage.getItem(choiceKey); } catch {}
+        if (!raw) try { raw = sessionStorage.getItem(choiceKey); } catch {}
+        if (raw) {
+          try {
+            const choice = JSON.parse(raw);
+            if (['adult', 'underage'].includes(choice.answer) && Number.isFinite(choice.expiresAt) && choice.expiresAt > Date.now() && choice.expiresAt <= Date.now() + lifetime) return choice;
+          } catch {}
+          try { localStorage.removeItem(choiceKey); } catch {}
+          try { sessionStorage.removeItem(choiceKey); sessionStorage.removeItem(legacyKey); } catch {}
+          return null;
+        }
+        // Migrate a confirmation already made in this tab, without renewing it on every visit.
+        try { if (sessionStorage.getItem(legacyKey) === '1') return saveChoice('adult'); } catch {}
+        return null;
+      };
+      const applyChoice = choice => {
+        if (window.Shopify?.designMode) return;
+        if (choice?.answer === 'adult') { age.close(); return; }
+        actions.hidden = choice?.answer === 'underage';
+        denied.hidden = choice?.answer !== 'underage';
+        if (!age.open) show(age);
+      };
+      applyChoice(readChoice());
       age.addEventListener('cancel', event => event.preventDefault());
-      age.querySelector('[data-age-confirm]').addEventListener('click', () => { try { sessionStorage.setItem('videira-age-session-v1', '1'); } catch {} age.close(); });
-      age.querySelector('[data-age-deny]').addEventListener('click', () => { age.querySelector('[data-age-denied]').hidden = false; age.querySelector('.age-actions').hidden = true; });
+      age.querySelector('[data-age-confirm]').addEventListener('click', () => applyChoice(saveChoice('adult')));
+      age.querySelector('[data-age-deny]').addEventListener('click', () => applyChoice(saveChoice('underage')));
+      window.addEventListener('storage', event => { if (event.key === choiceKey || event.key === null) applyChoice(readChoice()); });
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

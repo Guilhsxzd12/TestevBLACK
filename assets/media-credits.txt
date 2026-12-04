@@ -22,3 +22,8 @@ November 2026 editorial campaign revision (merchant request to match supplied Mi
 - Ponto Nero Celebration Moscatel Rosé: original public Videira catalog photograph, https://cdn.shopify.com/s/files/1/1068/6201/8720/files/IMG_1238.png?v=1793574757 (transparent original; resized/encoded as videira-editorial-rose.webp).
 - Naturelle Branco Frisante: original public Videira catalog photograph, https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Naturelle-Branco-Frisante-ecommerce.webp?v=1792880253 (resized/encoded as videira-editorial-frisante.webp; no generated bottle or label).
 - Bodoni Moda: Google Fonts, https://fonts.google.com/specimen/Bodoni+Moda, SIL Open Font License included as bodonimoda-license.txt. Used only within the hero campaign headings, offer and year detail.
+
+Videira identity update:
+- Boston Angel Regular: exact OpenType font supplied by the merchant; copied unchanged to boston-angel-regular.otf and used for the main headings. No replacement font is presented as Boston Angel.
+- Body/subhead typography: existing Poppins Light (300) and Regular (400) font files, with their existing OFL license.
+- Favicon: merchant's supplied photo 02, converted/resized to 16, 32, 48, 180 and 192 px PNG files without generating or redrawing the brand symbol.

@@ -30,7 +30,7 @@ try {
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.locator('#paises').screenshot({path:'docs/countries-mobile-nov12.png'});
  assert.deepEqual(errors,[]);await context.close();
- // A new browsing session asks again, and a denial keeps browsing blocked.
+ // A separate visitor without a saved decision is asked, and a denial keeps browsing blocked.
  const denied=await browser.newPage();await denied.goto(base);await denied.locator('[data-age-gate][open]').waitFor();await denied.locator('[data-age-deny]').click();
  assert.equal(await denied.locator('[data-age-gate]').evaluate(e=>e.open),true);assert.equal(await denied.locator('[data-age-denied]').isVisible(),true);assert.equal(await denied.locator('.age-actions').isVisible(),false);await denied.close();
  const blocked=await browser.newPage();await blocked.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Denied','SecurityError');}});});await blocked.goto(base);await blocked.locator('[data-age-confirm]').click();assert.equal(await blocked.locator('[data-age-gate]').evaluate(e=>e.open),false);await blocked.close();

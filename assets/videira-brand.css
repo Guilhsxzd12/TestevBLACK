@@ -1,0 +1,9 @@
+/* Videira typography: Boston Angel headings, Poppins Light copy and Regular subheadings. */
+@font-face{font-family:'Boston Angel';font-style:normal;font-weight:400;font-display:swap;src:url(boston-angel-regular.otf) format('opentype')}
+#videira-store,#videira-store :where(*){font-family:Poppins,Arial,sans-serif!important;font-weight:300!important}
+#videira-store :is(h1,h2,.vm-footer-signature,.vm-campaign-offer>strong,.vm-editorial-ribbon,.vm-editorial-year),#videira-store :is(h1,h2,.vm-footer-signature,.vm-campaign-offer>strong,.vm-editorial-ribbon,.vm-editorial-year) :where(*){font-family:'Boston Angel',Georgia,serif!important;font-weight:400!important;font-synthesis:none}
+#videira-store :is(h3,h4,h5,h6,summary,button,.vm-section-heading>p,.wc-heading>p,.vm-discovery-intro,.sf-catalog-heading>p,.vm-card-vendor,.vm-card-brand,.sf-wine-price,.pd-price,.vm-kit-price,.vm-campaign-eyebrow,.vm-campaign-cta,.vm-desktop-nav,.vm-menu-panel,.vm-footer-links summary,.vm-stock-ribbon,.pd-identity h2,.pd-description h2,.vm-filter-header h2,.vm-menu-links h2),#videira-store :is(h3,h4,h5,h6,summary,button,.vm-section-heading>p,.wc-heading>p,.vm-discovery-intro,.sf-catalog-heading>p,.vm-card-vendor,.vm-card-brand,.sf-wine-price,.pd-price,.vm-kit-price,.vm-campaign-eyebrow,.vm-campaign-cta,.vm-desktop-nav,.vm-menu-panel,.vm-footer-links summary,.vm-stock-ribbon,.pd-identity h2,.pd-description h2,.vm-filter-header h2,.vm-menu-links h2) :where(*){font-family:Poppins,Arial,sans-serif!important;font-weight:400!important}
+/* Allow the existing product grid to shrink with the new text metrics on small screens. */
+#videira-store .pd-summary{min-width:0}
+#videira-store .pd-variant{max-width:100%}
+#videira-store :is(strong,b,dt,th){font-weight:400!important}

@@ -25,8 +25,8 @@ try {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.equal(await page.locator('[data-product-price]').count(),1);
   assert.equal(await page.locator('[data-product-submit]').count(),1);
-  assert.match(await page.locator('.pd-summary h1').evaluate(e=>getComputedStyle(e).fontFamily),/Playfair Display/);
-  assert.match(await page.locator('.pd-identity-row p').first().evaluate(e=>getComputedStyle(e).fontFamily),/Lexend/);
+  assert.match(await page.locator('.pd-summary h1').evaluate(e=>getComputedStyle(e).fontFamily),/Boston Angel/);
+  assert.match(await page.locator('.pd-identity-row p').first().evaluate(e=>getComputedStyle(e).fontFamily),/Poppins/);
   assert.equal((await page.locator('.pd-volume span').innerText()).trim(),'750 ml');assert.equal(await page.locator('.pd-volume').evaluate(e=>e.scrollWidth<=e.clientWidth),true);for(const icon of await page.locator('.pd-identity-icon').all()){assert.equal(await icon.evaluate(e=>getComputedStyle(e).color),'rgb(56, 52, 56)');}
   await page.screenshot({path:root+'docs/product-reference-'+width+'.png',fullPage:true});
   await page.locator('.pd-quantity [data-quantity-step="1"]').click();assert.equal(await page.locator('#product-quantity').inputValue(),'2');

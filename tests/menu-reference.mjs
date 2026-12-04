@@ -9,7 +9,7 @@ try{for(const width of [390,820,1440]){
   await page.locator('[data-menu-toggle]').click();const panel=page.locator('.vm-menu-panel');
   assert.equal(await panel.isVisible(),true);assert.equal(await panel.locator('.vm-menu-highlights>a').count(),4);
   assert.equal(await panel.locator('.vm-menu-icon').first().evaluate(e=>getComputedStyle(e).strokeWidth),'1.2px');
-  assert.equal(await panel.locator('.vm-menu-highlights-title').evaluate(e=>getComputedStyle(e).fontFamily),'Lexend, Arial, sans-serif');
+  assert.equal(await panel.locator('.vm-menu-highlights-title').evaluate(e=>getComputedStyle(e).fontFamily),'Poppins, Arial, sans-serif');
   const box=await panel.boundingBox();assert.equal(Math.round(box.width),width===390?390:460);
   await panel.screenshot({path:root+'docs/menu-reference-'+width+'.png'});
   await panel.locator('.vm-menu-wines summary').click();assert.equal(await panel.getByRole('link',{name:'Frisante',exact:true}).isVisible(),true);
