@@ -85,3 +85,14 @@
  #videira-store .vm-videira-campaigns .vm-campaign-offer{flex-direction:row;align-items:center;gap:12px}
  #videira-store .vm-videira-campaigns .vm-campaign-offer span{max-width:170px}
 }
+/* Approved year-end composition: Boston Angel headline above a single centered bottle. */
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-backdrop img{object-fit:fill!important;object-position:center!important}
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-copy{position:absolute;left:0;right:0;top:18px;width:100%;max-width:none;padding:0 20px;text-align:center}
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-copy h2{margin:0;font-size:clamp(40px,3.4vw,52px);line-height:1.1;letter-spacing:5px;color:#e4cb99}
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-art{inset:0;width:100%}
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-bottle--one{left:50%;height:70%;bottom:27px}
+@media(max-width:760px){
+ #videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-copy{top:14px;padding-inline:10px}
+ #videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-copy h2{font-size:clamp(27px,6.9vw,38px);letter-spacing:3px}
+ #videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-bottle--one{left:50%;height:70%;bottom:28px}
+}

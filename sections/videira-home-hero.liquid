@@ -41,7 +41,7 @@
  elsif campaign_style == 'festive'
   assign campaign_class = 'vm-festive-banner'
   assign campaign_eyebrow = 'FIM DE ANO COM A VIDEIRA'
-  assign campaign_headline = 'Celebre novos começos'
+  assign campaign_headline = 'FIM DE ANO'
   assign campaign_text = 'Espumantes e frisantes para os seus melhores brindes.'
   assign campaign_cta = 'Escolher meu brinde'
   assign bottle_1_asset = 'videira-campaign-ponto-nero-rose.webp'
@@ -77,15 +77,21 @@
 {% unless block.settings.image or block.settings.mobile_image %}
 <div class="vm-campaign-art">
 {% render 'campaign-bottle', bottle_product: block.settings.product_one, fallback_asset: bottle_1_asset, fallback_title: bottle_1_title, photo_width: bottle_1_width, position: 'one' %}
+{% unless campaign_style == 'festive' %}
 {% if campaign_style != 'arrivals' or block.settings.product_two %}
 {% render 'campaign-bottle', bottle_product: block.settings.product_two, fallback_asset: bottle_2_asset, fallback_title: bottle_2_title, photo_width: bottle_2_width, position: 'two' %}
 {% endif %}
 {% if campaign_style == 'boxes' or block.settings.product_three %}
 {% render 'campaign-bottle', bottle_product: block.settings.product_three, fallback_asset: bottle_3_asset, fallback_title: bottle_3_title, photo_width: bottle_3_width, position: 'three' %}
 {% endif %}
+{% endunless %}
 </div>
 {% endunless %}
 <div class="vm-campaign-copy">
+{% if campaign_style == 'festive' %}
+<h2>{{ campaign_headline | escape }}</h2>
+<span class="vm-sr-only">{{ campaign_cta | escape }}</span>
+{% else %}
 <p class="vm-campaign-eyebrow">{{ campaign_eyebrow | escape }}</p>
 {% assign title_split = 2 %}{% if campaign_style == 'arrivals' or campaign_style == 'festive' %}{% assign title_split = 1 %}{% endif %}
 {% assign title_words = campaign_headline | split: ' ' %}
@@ -98,6 +104,7 @@
 {% endif %}
 <span class="vm-campaign-cta">{{ campaign_cta | escape }}{% render 'icon', name: 'arrow' %}</span>
 {% if campaign_style == 'boxes' %}<small>{{ block.settings.note | default: 'Confira as condições no checkout.' | escape }}</small>{% endif %}
+{% endif %}
 </div></a></div>
 {% endfor %}
 </div>

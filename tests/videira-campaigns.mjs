@@ -15,13 +15,18 @@ try{
    const slide=p.locator('[data-banner-slide]').nth(i);
    await slide.locator('img').evaluateAll(es=>Promise.all(es.map(e=>e.decode())));
    const state=await slide.evaluate(e=>{
-    const banner=e.querySelector('.vm-campaign').getBoundingClientRect(),copy=e.querySelector('.vm-campaign-copy').getBoundingClientRect(),cta=e.querySelector('.vm-campaign-cta').getBoundingClientRect();
+    const banner=e.querySelector('.vm-campaign').getBoundingClientRect(),copy=e.querySelector('.vm-campaign-copy').getBoundingClientRect(),cta=e.querySelector('.vm-campaign-cta')?.getBoundingClientRect();
     const images=[...e.querySelectorAll('.vm-campaign-bottle img')].map(im=>({src:im.getAttribute('src'),natural:[im.naturalWidth,im.naturalHeight],size:[im.getBoundingClientRect().width,im.getBoundingClientRect().height],drag:im.draggable,fit:getComputedStyle(im).objectFit}));
-    return {height:banner.height,copyTop:copy.top-banner.top,copyBottom:copy.bottom-banner.bottom,ctaLeft:cta.left-banner.left,ctaRight:cta.right-banner.right,ctaBottom:cta.bottom-banner.bottom,families:[...e.querySelectorAll('.vm-campaign-copy *')].map(el=>getComputedStyle(el).fontFamily),background:e.querySelector('.vm-campaign-backdrop img').currentSrc,images,overflow:document.documentElement.scrollWidth>innerWidth};
+    return {height:banner.height,copyTop:copy.top-banner.top,copyBottom:copy.bottom-banner.bottom,ctaLeft:cta?cta.left-banner.left:null,ctaRight:cta?cta.right-banner.right:null,ctaBottom:cta?cta.bottom-banner.bottom:null,families:[...e.querySelectorAll('.vm-campaign-copy *')].map(el=>getComputedStyle(el).fontFamily),background:e.querySelector('.vm-campaign-backdrop img').currentSrc,images,overflow:document.documentElement.scrollWidth>innerWidth};
    });
    assert.equal(state.height,width<=760?280:360);
    assert.ok(state.copyTop>=-1&&state.copyBottom<=1,'copy fits '+width+'/'+i+' '+JSON.stringify(state));
-   assert.ok(state.ctaLeft>=0&&state.ctaRight<=0&&state.ctaBottom<=-20,'CTA fits and clears navigation dots '+width+'/'+i);
+   if(i!==2)assert.ok(state.ctaLeft>=0&&state.ctaRight<=0&&state.ctaBottom<=-20,'CTA fits and clears navigation dots '+width+'/'+i);
+   if(i===2){
+    assert.equal(await slide.locator('h2').innerText(),'FIM DE ANO');assert.equal(await slide.locator('.vm-campaign-bottle').count(),1);
+    const centered=await slide.evaluate(e=>{const a=e.querySelector('.vm-campaign').getBoundingClientRect(),h=e.querySelector('h2').getBoundingClientRect(),b=e.querySelector('.vm-campaign-bottle img').getBoundingClientRect();return {bottle:(b.left+b.right)/2-(a.left+a.right)/2,title:(h.left+h.right)/2-(a.left+a.right)/2,gap:b.top-h.bottom};});
+    assert.ok(Math.abs(centered.bottle)<1);assert.ok(Math.abs(centered.title)<1);assert.ok(centered.gap>=0,'headline must clear the bottle');
+   }
    assert.ok(state.families.every(f=>f.includes('Boston Angel')),'all campaign typography uses site title font');
    assert.ok(state.background.includes(width<=760?'-mobile.webp':'-desktop.webp'));
    assert.equal(state.overflow,false);
