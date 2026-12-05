@@ -62,9 +62,15 @@
  assign campaign_link = block.settings.link | default: campaign_link | strip
  assign background_desktop = 'videira-campaign-' | append: campaign_style | append: '-desktop.webp'
  assign background_mobile = 'videira-campaign-' | append: campaign_style | append: '-mobile.webp'
+ assign integrated_festive = false
+ if campaign_style == 'festive' and block.settings.product_one == blank and block.settings.image == blank and block.settings.mobile_image == blank
+  assign integrated_festive = true
+  assign background_desktop = 'videira-campaign-festive-scene-desktop.webp'
+  assign background_mobile = 'videira-campaign-festive-scene-mobile.webp'
+ endif
 %}
 <div data-banner-slide{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
-<a class="vm-campaign vm-campaign--{{ campaign_style }} {{ campaign_class }}{% if block.settings.image or block.settings.mobile_image %} vm-campaign--custom{% endif %}" href="{{ campaign_link | escape }}">
+<a class="vm-campaign vm-campaign--{{ campaign_style }} {{ campaign_class }}{% if integrated_festive %} vm-campaign--integrated{% endif %}{% if block.settings.image or block.settings.mobile_image %} vm-campaign--custom{% endif %}" href="{{ campaign_link | escape }}"{% if integrated_festive %} style="--scene-desktop:url('{{ background_desktop | asset_url }}');--scene-mobile:url('{{ background_mobile | asset_url }}')" aria-label="{{ campaign_headline | escape }} — Ponto Nero Celebration Moscatel Rosé. Ver espumantes e frisantes"{% endif %}>
 <picture class="vm-campaign-backdrop" aria-hidden="true">
 {% if block.settings.image or block.settings.mobile_image %}
 <source media="(max-width:760px)" srcset="{% if block.settings.mobile_image %}{{ block.settings.mobile_image | image_url: width: 1000 }}{% else %}{{ block.settings.image | image_url: width: 1000 }}{% endif %}">
@@ -75,6 +81,7 @@
 {% endif %}
 </picture>
 {% unless block.settings.image or block.settings.mobile_image %}
+{% unless integrated_festive %}
 <div class="vm-campaign-art">
 {% render 'campaign-bottle', bottle_product: block.settings.product_one, fallback_asset: bottle_1_asset, fallback_title: bottle_1_title, photo_width: bottle_1_width, position: 'one' %}
 {% unless campaign_style == 'festive' %}
@@ -86,6 +93,7 @@
 {% endif %}
 {% endunless %}
 </div>
+{% endunless %}
 {% endunless %}
 <div class="vm-campaign-copy">
 {% if campaign_style == 'festive' %}

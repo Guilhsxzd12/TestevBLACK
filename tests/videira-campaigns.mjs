@@ -23,9 +23,10 @@ try{
    assert.ok(state.copyTop>=-1&&state.copyBottom<=1,'copy fits '+width+'/'+i+' '+JSON.stringify(state));
    if(i!==2)assert.ok(state.ctaLeft>=0&&state.ctaRight<=0&&state.ctaBottom<=-20,'CTA fits and clears navigation dots '+width+'/'+i);
    if(i===2){
-    assert.equal(await slide.locator('h2').innerText(),'FIM DE ANO');assert.equal(await slide.locator('.vm-campaign-bottle').count(),1);
-    const centered=await slide.evaluate(e=>{const a=e.querySelector('.vm-campaign').getBoundingClientRect(),h=e.querySelector('h2').getBoundingClientRect(),b=e.querySelector('.vm-campaign-bottle img').getBoundingClientRect();return {bottle:(b.left+b.right)/2-(a.left+a.right)/2,title:(h.left+h.right)/2-(a.left+a.right)/2,gap:b.top-h.bottom};});
+    assert.equal(await slide.locator('h2').innerText(),'FIM DE ANO');assert.equal(await slide.locator('.vm-campaign-bottle').count(),0,'default year-end uses one integrated product scene');assert.equal(await slide.locator('.vm-campaign--integrated').count(),1);
+    const centered=await slide.evaluate(e=>{const a=e.querySelector('.vm-campaign').getBoundingClientRect(),h=e.querySelector('h2').getBoundingClientRect(),b=e.querySelector('.vm-campaign-backdrop img').getBoundingClientRect();const cap=innerWidth<=760?.25:.189;return {bottle:(b.left+b.right)/2-(a.left+a.right)/2,title:(h.left+h.right)/2-(a.left+a.right)/2,gap:b.top+b.height*cap-h.bottom};});
     assert.ok(Math.abs(centered.bottle)<1);assert.ok(Math.abs(centered.title)<1);assert.ok(centered.gap>=0,'headline must clear the bottle');
+    const photo=await slide.locator('.vm-campaign-backdrop img').evaluate(im=>({src:im.currentSrc,fit:getComputedStyle(im).objectFit,ratio:im.getBoundingClientRect().width/im.getBoundingClientRect().height,natural:im.naturalWidth/im.naturalHeight}));assert.ok(photo.src.includes('festive-scene'));assert.equal(photo.fit,'contain');assert.ok(Math.abs(photo.ratio-photo.natural)<.01,'integrated bottle scene must keep its proportions');
    }
    assert.ok(state.families.every(f=>f.includes('Boston Angel')),'all campaign typography uses site title font');
    assert.ok(state.background.includes(width<=760?'-mobile.webp':'-desktop.webp'));
@@ -54,5 +55,6 @@ try{
  assert.ok(customized.includes('/merchant-product.png'));assert.ok(customized.includes('Rótulo escolhido no editor'));assert.ok(customized.includes('Título'));assert.ok(customized.includes('Botão personalizado'));assert.ok(customized.includes('href="/collections/minha-selecao"'));
  const artwork=await renderSection('videira-home-hero',globals('index'),{},[{type:'banner',settings:{style:'festive',image:{src:'/merchant-desktop.png'},mobile_image:{src:'/merchant-mobile.png'}}}]);
  assert.ok(artwork.includes('/merchant-desktop.png'));assert.ok(artwork.includes('/merchant-mobile.png'));assert.equal(artwork.includes('class="vm-campaign-art"'),false);
+ const alternate=await renderSection('videira-home-hero',globals('index'),{},[{type:'banner',settings:{style:'festive',product_one:product}}]);assert.ok(alternate.includes('/merchant-product.png'));assert.equal(alternate.includes('vm-campaign--integrated'),false);assert.ok(alternate.includes('class="vm-campaign-art"'));
  console.log('PASS editor: independent product picks, artwork, text and link overrides');
 }finally{await browser.close()}

@@ -30,9 +30,11 @@ Videira identity update:
 
 Videira personalized campaign collection (December 2026):
 - Three original background compositions created with image generation for Videira: burgundy folded paper (Monte sua caixa), ivory botanical engraving (arrivals), burgundy sculptural paper arches and folded ornaments (approved centered year-end composition). Backgrounds contain no generated bottles, labels, logos or lettering. Mistral examples supplied by the merchant were used for general art-direction reference only.
-- All displayed bottles are original merchant catalog photographs, mechanically resized/encoded as WebP with their existing alpha transparency. Bottle artwork and label text were not generated or redrawn:
+- Monte sua caixa and arrivals use original merchant catalog photographs, mechanically resized/encoded as WebP with their existing alpha transparency. Their bottle artwork and label text were not generated or redrawn:
   - Becas Reserva Cabernet Sauvignon: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Becas---Cabernet-Sauvignon---2021.png?v=1793138858
   - Becas Reserva Carménère: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Becas---Carmenere---2021.png?v=1793138687
   - Ponto Nero Celebration Moscatel Rosé: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/IMG_1238.png?v=1793574757
   - Ponto Nero Live Zero Rosé: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/live-zero-rose-scaled.png?v=1792881766
 - Campaign typography is live Boston Angel from the merchant-supplied font. Campaign copy, links, product choices, custom backgrounds and responsive heights remain editable in the Shopify section.
+
+- Year-end lighting revision: the supplied Ponto Nero Celebration Moscatel Rosé photograph was used as reference for a unified retouched studio scene with matching burgundy bounce light, a contact/cast shadow and short floor reflection. Separate desktop and mobile artwork are encoded as festive-scene WebP files. The original label is the product reference; typography outside the packaging remains live Boston Angel. Selecting a different product in the editor retains the independent-photo fallback.
