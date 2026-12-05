@@ -1,0 +1,87 @@
+/* Original Videira campaigns: separate artwork, real catalog photographs and editable Boston Angel copy. */
+#videira-store .vm-videira-campaigns .vm-campaign-stage{background:#651242}
+#videira-store .vm-videira-campaigns .vm-campaign{background:#651242!important;color:#fff5df;isolation:isolate}
+#videira-store .vm-videira-campaigns .vm-campaign::after{display:none}
+#videira-store .vm-videira-campaigns .vm-campaign--arrivals{color:#651242;background:#f4eddf!important}
+#videira-store .vm-videira-campaigns .vm-campaign-backdrop{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none}
+#videira-store .vm-videira-campaigns .vm-campaign-backdrop img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:center!important;transform:none;user-select:none;-webkit-user-drag:none}
+#videira-store .vm-videira-campaigns .vm-campaign-copy{position:relative;z-index:2;width:52%;max-width:790px;padding:24px clamp(30px,6vw,116px);background:none}
+#videira-store .vm-videira-campaigns .vm-campaign-copy,#videira-store .vm-videira-campaigns .vm-campaign-copy *{font-family:'Boston Angel',Georgia,serif!important;font-weight:400!important;font-synthesis:none}
+#videira-store .vm-videira-campaigns .vm-campaign-eyebrow{display:block!important;color:inherit;font-size:12px;line-height:1.3;letter-spacing:1.7px;margin:0 0 10px!important}
+#videira-store .vm-videira-campaigns .vm-campaign-copy h2{color:inherit;font-size:clamp(48px,5vw,72px);line-height:.98;letter-spacing:-1.1px;text-transform:none;margin:0 0 14px;max-width:none}
+#videira-store .vm-videira-campaigns .vm-campaign-copy h2>span{display:block;padding:0;color:inherit;font-style:normal}
+#videira-store .vm-videira-campaigns .vm-campaign--boxes h2>span:last-child,#videira-store .vm-videira-campaigns .vm-campaign--festive h2>span:last-child{color:#e8ca92}
+#videira-store .vm-videira-campaigns .vm-campaign--festive h2{font-size:clamp(48px,4.7vw,68px)}
+#videira-store .vm-videira-campaigns .vm-campaign-offer{display:flex;align-items:center;gap:18px;margin:0 0 7px!important}
+#videira-store .vm-videira-campaigns .vm-campaign-offer strong{font-size:37px;line-height:1;color:#e8ca92;letter-spacing:0}
+#videira-store .vm-videira-campaigns .vm-campaign-offer span{max-width:180px;font-size:17px;line-height:1.1;color:inherit}
+#videira-store .vm-videira-campaigns .vm-campaign-description{font-size:19px;line-height:1.3;max-width:350px;color:inherit}
+#videira-store .vm-videira-campaigns .vm-campaign--boxes .vm-campaign-description{font-size:16px;color:inherit}
+#videira-store .vm-videira-campaigns .vm-campaign-cta{font-size:17px;line-height:1.1;min-height:37px;margin-top:16px;padding:9px 17px;border:1px solid #e8ca92;border-radius:3px;background:#e8ca92;color:#4e1236;gap:20px;box-shadow:none;text-shadow:none}
+#videira-store .vm-videira-campaigns .vm-campaign--arrivals .vm-campaign-cta{background:#651242;border-color:#651242;color:#fff5df}
+#videira-store .vm-videira-campaigns .vm-campaign:hover .vm-campaign-cta{opacity:1;background:#f6dfb6}
+#videira-store .vm-videira-campaigns .vm-campaign--arrivals:hover .vm-campaign-cta{background:#4e1236}
+#videira-store .vm-videira-campaigns .vm-campaign-copy>small{display:none}
+#videira-store .vm-videira-campaigns .vm-campaign-art{position:absolute;inset:0 0 0 auto;width:48%;z-index:1;pointer-events:none}
+#videira-store .vm-videira-campaigns .vm-campaign-bottle{position:absolute;bottom:32px;height:82%;width:100px;transform:translateX(-50%)}
+#videira-store .vm-videira-campaigns .vm-campaign-bottle img{display:block;position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none!important;max-height:none;object-fit:contain!important;object-position:center!important;filter:drop-shadow(7px 9px 7px #21051c38);user-select:none;-webkit-user-drag:none}
+#videira-store .vm-videira-campaigns .vm-campaign-bottle--one{left:27%;z-index:2}
+#videira-store .vm-videira-campaigns .vm-campaign-bottle--two{left:48%;height:75%;z-index:1}
+#videira-store .vm-videira-campaigns .vm-campaign-bottle--three{left:68%;height:84%;z-index:3}
+#videira-store .vm-videira-campaigns .vm-campaign--arrivals .vm-campaign-bottle--one{left:45%;height:85%}
+#videira-store .vm-videira-campaigns .vm-campaign--arrivals .vm-campaign-bottle--two{left:54%;height:81%}
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-bottle--one{left:30%;height:86%}
+#videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-bottle--two{left:54%;height:77%}
+#videira-store .vm-videira-campaigns .mi-banner-dots{bottom:7px}
+#videira-store .vm-videira-campaigns .mi-banner-dots button::after{background:#fff5df44;border-color:#e8ca92}
+#videira-store .vm-videira-campaigns .mi-banner-dots button[aria-pressed=true]::after{background:#e8ca92}
+@media(min-width:761px) and (max-width:1023px){
+ #videira-store .vm-videira-campaigns .vm-campaign-copy{width:55%;padding:24px 34px}
+ #videira-store .vm-videira-campaigns .vm-campaign-copy h2{font-size:57px}
+ #videira-store .vm-videira-campaigns .vm-campaign-offer{gap:12px}
+ #videira-store .vm-videira-campaigns .vm-campaign-art{width:45%}
+ #videira-store .vm-videira-campaigns .vm-campaign-bottle--three{left:77%}
+}
+@media(max-width:760px){
+ #videira-store .vm-videira-campaigns .vm-campaign-copy{width:58%;max-width:none;padding:18px 18px 28px}
+ #videira-store .vm-videira-campaigns .vm-campaign-eyebrow{font-size:9px;line-height:1.3;letter-spacing:1px;margin-bottom:8px!important}
+ #videira-store .vm-videira-campaigns .vm-campaign-copy h2{font-size:clamp(34px,9.5vw,49px);line-height:1;letter-spacing:-.6px;margin-bottom:10px}
+ #videira-store .vm-videira-campaigns .vm-campaign-offer{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:6px!important}
+ #videira-store .vm-videira-campaigns .vm-campaign-offer strong{font-size:29px;line-height:1}
+ #videira-store .vm-videira-campaigns .vm-campaign-offer span{font-size:13px;line-height:1.15;max-width:150px}
+ #videira-store .vm-videira-campaigns .vm-campaign-description{font-size:16px;line-height:1.25;max-width:210px}
+ #videira-store .vm-videira-campaigns .vm-campaign--boxes .vm-campaign-description{font-size:12px;line-height:1.25}
+ #videira-store .vm-videira-campaigns .vm-campaign-cta{font-size:14px;min-height:32px;padding:8px 10px;margin-top:12px;gap:12px;max-width:100%}
+ #videira-store .vm-videira-campaigns .vm-campaign-cta svg{width:14px;height:14px;flex:none}
+ #videira-store .vm-videira-campaigns .vm-campaign-art{width:43%}
+ #videira-store .vm-videira-campaigns .vm-campaign-bottle{bottom:35px;height:73%;width:70px}
+ #videira-store .vm-videira-campaigns .vm-campaign-bottle--one{left:28%;height:78%}
+ #videira-store .vm-videira-campaigns .vm-campaign-bottle--two{left:72%;height:70%}
+ #videira-store .vm-videira-campaigns .vm-campaign--boxes .vm-campaign-bottle--three{display:none}
+ #videira-store .vm-videira-campaigns .vm-campaign--arrivals .vm-campaign-bottle--one{left:49%;height:77%}
+ #videira-store .vm-videira-campaigns .vm-campaign--arrivals .vm-campaign-bottle--two{left:73%;height:69%}
+ #videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-bottle--one{left:25%;height:77%}
+ #videira-store .vm-videira-campaigns .vm-campaign--festive .vm-campaign-bottle--two{left:72%;height:69%}
+ #videira-store .vm-videira-campaigns .vm-campaign-bottle--three{left:90%;height:60%}
+ #videira-store .vm-videira-campaigns .vm-campaign-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#4f0b3277,transparent 70%)}
+ #videira-store .vm-videira-campaigns .vm-campaign--arrivals .vm-campaign-backdrop::after{background:linear-gradient(90deg,#f4eddf88,transparent 70%)}
+ #videira-store .vm-videira-campaigns .mi-banner-dots{bottom:5px}
+}
+@media(max-width:359px){
+ #videira-store .vm-videira-campaigns .vm-campaign-copy{width:59%;padding-left:14px;padding-right:10px}
+ #videira-store .vm-videira-campaigns .vm-campaign-copy h2{font-size:33px}
+ #videira-store .vm-videira-campaigns .vm-campaign-eyebrow{font-size:8px;letter-spacing:.8px}
+ #videira-store .vm-videira-campaigns .vm-campaign-cta{font-size:13px;gap:8px;padding-inline:8px}
+ #videira-store .vm-videira-campaigns .vm-campaign-bottle img{filter:drop-shadow(4px 7px 5px #21051c38)}
+}
+@media(max-width:760px){
+ #videira-store .vm-videira-campaigns .vm-campaign-copy{padding-top:14px;padding-bottom:24px}
+ #videira-store .vm-videira-campaigns .vm-campaign--boxes .vm-campaign-offer strong{font-size:27px}
+}
+@media(min-width:761px){
+ #videira-store .vm-videira-campaigns .vm-campaign-backdrop img{object-position:center bottom!important}
+}
+@media(min-width:480px) and (max-width:760px){
+ #videira-store .vm-videira-campaigns .vm-campaign-offer{flex-direction:row;align-items:center;gap:12px}
+ #videira-store .vm-videira-campaigns .vm-campaign-offer span{max-width:170px}
+}

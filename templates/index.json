@@ -13,7 +13,8 @@
             "conditions": "Escolha 6 garrafas ou mais.",
             "note": "Confira as condições no checkout.",
             "headline": "Monte sua caixa",
-            "button_label": "Montar minha caixa"
+            "button_label": "Montar minha caixa",
+            "eyebrow": "SUA SELEÇÃO, DO SEU JEITO"
           }
         },
         "arrivals": {
@@ -23,8 +24,8 @@
             "style": "arrivals",
             "link": "",
             "headline": "Acabou de chegar",
-            "eyebrow": "NOVIDADES NA VIDEIRA",
-            "description": "Novidades no catálogo Videira",
+            "eyebrow": "DESCOBERTAS NA VIDEIRA",
+            "description": "Novos rótulos. Novas histórias à mesa.",
             "button_label": "Conhecer novidades"
           }
         },
@@ -33,9 +34,9 @@
           "settings": {
             "style": "festive",
             "title": "Final de ano — Espumantes e frisantes para celebrar",
-            "headline": "Um brinde ao final de ano",
-            "eyebrow": "ESPUMANTES E FRISANTES",
-            "description": "Espumantes e frisantes para celebrar.",
+            "headline": "Celebre novos começos",
+            "eyebrow": "FIM DE ANO COM A VIDEIRA",
+            "description": "Espumantes e frisantes para os seus melhores brindes.",
             "button_label": "Escolher meu brinde"
           }
         }

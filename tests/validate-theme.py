@@ -46,7 +46,8 @@ for p in root.rglob('*.liquid'):
     checks += 1
 
 for p in (root / 'config').glob('*.json'):
-    json.loads(p.read_text())
+    # Shopify's visual editor adds a standard generated-file comment header.
+    json.loads(re.sub(r'\A\s*/\*[\s\S]*?\*/\s*', '', p.read_text()))
 for p in (root / 'locales').glob('*.json'):
     json.loads(p.read_text())
 css = (root / 'assets/videira-storefront.css').read_text()

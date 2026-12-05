@@ -18,9 +18,9 @@ try{for(const width of [390,820,1024,1440]){
   assert.equal(await page.locator('[data-menu-toggle]').evaluate(e=>document.activeElement===e),true);
   await page.locator('[data-menu-toggle]').click();await panel.getByRole('link',{name:'Novidades',exact:true}).click();assert.equal(await panel.isVisible(),false);
  }
- await page.locator('[data-banner-dot="1"]').click();await page.locator('.vm-editorial-arrivals-photo>img').evaluate(e=>e.decode());
- const image=page.locator('.vm-editorial-arrivals-photo>img');assert.ok((await image.evaluate(e=>e.currentSrc)).includes('videira-novidades.webp'));
- assert.equal(await image.evaluate(e=>getComputedStyle(e).objectFit),'cover');
+ await page.locator('[data-banner-dot="1"]').click();await page.locator('.vm-arrivals-banner .vm-campaign-bottle--one img').evaluate(e=>e.decode());
+ const image=page.locator('.vm-arrivals-banner .vm-campaign-bottle--one img');assert.ok((await image.evaluate(e=>e.currentSrc)).includes('videira-campaign-ponto-nero-rose.webp'));
+ assert.equal(await image.evaluate(e=>getComputedStyle(e).objectFit),'contain');
  await page.locator('.mi-hero').screenshot({path:root+'docs/banner-'+width+'.png'});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  console.log('PASS menu/banner '+width+': reference layout, categories, Escape/focus return, anchor close and current editorial artwork');await page.close();

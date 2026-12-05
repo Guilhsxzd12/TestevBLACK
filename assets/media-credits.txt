@@ -27,3 +27,12 @@ Videira identity update:
 - Boston Angel Regular: exact OpenType font supplied by the merchant; copied unchanged to boston-angel-regular.otf and used for the main headings. No replacement font is presented as Boston Angel.
 - Body/subhead typography: existing Poppins Light (300) and Regular (400) font files, with their existing OFL license.
 - Favicon: merchant's latest supplied burgundy Videira leaf; white background removed with image editing, preserving the leaf outline and veins. Transparent PNG output resized to 16, 32, 48, 180 and 192 px.
+
+Videira personalized campaign collection (December 2026):
+- Three original background compositions created with image generation for Videira: burgundy folded paper (Monte sua caixa), ivory botanical engraving (arrivals), burgundy grapevine leaves and ribbon (year end). Backgrounds contain no generated bottles, labels, logos or lettering. Mistral examples supplied by the merchant were used for general art-direction reference only.
+- All displayed bottles are original merchant catalog photographs, mechanically resized/encoded as WebP with their existing alpha transparency. Bottle artwork and label text were not generated or redrawn:
+  - Becas Reserva Cabernet Sauvignon: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Becas---Cabernet-Sauvignon---2021.png?v=1793138858
+  - Becas Reserva Carménère: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Becas---Carmenere---2021.png?v=1793138687
+  - Ponto Nero Celebration Moscatel Rosé: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/IMG_1238.png?v=1793574757
+  - Ponto Nero Live Zero Rosé: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/live-zero-rose-scaled.png?v=1792881766
+- Campaign typography is live Boston Angel from the merchant-supplied font. Campaign copy, links, product choices, custom backgrounds and responsive heights remain editable in the Shopify section.
