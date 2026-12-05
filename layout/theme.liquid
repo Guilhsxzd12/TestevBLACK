@@ -3,11 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ 'videira-favicon-16.png' | asset_url }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ 'videira-favicon-32.png' | asset_url }}">
-<link rel="icon" type="image/png" sizes="48x48" href="{{ 'videira-favicon-48.png' | asset_url }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ 'videira-favicon-180.png' | asset_url }}">
-<link rel="icon" type="image/png" sizes="192x192" href="{{ 'videira-favicon-192.png' | asset_url }}">
+{% if settings.favicon != blank %}
+{% assign favicon_size = 192 | at_most: settings.favicon.width | at_most: settings.favicon.height %}
+<link rel="icon" sizes="{{ favicon_size }}x{{ favicon_size }}" href="{{ settings.favicon | image_url: width: favicon_size, height: favicon_size, crop: 'center' }}">
+{% endif %}
 <title>{% if template.suffix == 'informacoes' %}Sobre a Videira{% elsif template.suffix == 'descobrir' %}Vinhos para descobrir{% else %}{{ page_title | replace: 'Carménére', 'Carménère' | escape }}{% endif %}{% unless page_title contains shop.name %} — {{ shop.name | escape }}{% endunless %}</title>
 {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">

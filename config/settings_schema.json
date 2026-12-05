@@ -34,6 +34,12 @@
         "label": "Logotipo"
       },
       {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Imagem independente do logotipo, usada nas abas do navegador e disponível para o Google. Use uma imagem quadrada, preferencialmente PNG, com 96 × 96 px ou mais. Remova a imagem para desativar o favicon do tema."
+      },
+      {
         "type": "text",
         "id": "whatsapp",
         "label": "WhatsApp (DDD + número, somente dígitos)",

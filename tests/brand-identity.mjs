@@ -22,10 +22,8 @@ try{
   await font(p,'.vm-case-banner h2>span','Boston Angel',400);
   await font(p,'.sf-wine-price>strong','Poppins',400);
   assert.ok(await p.evaluate(()=>[...document.fonts].some(f=>f.family==='Boston Angel'&&f.status==='loaded')),'real Boston Angel file must load');
-  assert.equal(await p.locator('link[rel="icon"]').count(),4);
-  assert.equal(await p.locator('link[rel="apple-touch-icon"]').getAttribute('sizes'),'180x180');
-  const icon=await p.evaluate(async()=>{const image=new Image();image.src=document.querySelector('link[rel="icon"][sizes="32x32"]').href;await image.decode();return [image.naturalWidth,image.naturalHeight];});
-  assert.deepEqual(icon,[32,32]);
+  assert.equal(await p.locator('link[rel="icon"]').count(),0,'no favicon selected in this fixture');
+  assert.equal(await p.locator('link[rel="apple-touch-icon"]').count(),0);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   for(let i=0;i<3;i++){
    await p.locator('[data-banner-dot="'+i+'"]').click();const slide=p.locator('[data-banner-slide]').nth(i),box=await slide.boundingBox(),cta=await slide.locator('.vm-campaign-cta').boundingBox();
@@ -42,7 +40,7 @@ try{
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route+' / '+width);
   }
   assert.deepEqual(errors,[]);await p.close();
-  console.log('PASS identity '+width+': actual Boston Angel loaded, Poppins 300/400 across store pages, supplied favicon, banners fit, no horizontal overflow');
+  console.log('PASS identity '+width+': actual Boston Angel loaded, Poppins 300/400 across store pages, banners fit, no horizontal overflow');
  }
  const key='videira-age-choice-v2',lifetime=30*24*60*60*1000;
  let context=await browser.newContext(),page=await context.newPage();
