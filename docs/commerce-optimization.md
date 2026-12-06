@@ -47,3 +47,11 @@ Os arquivos das três fontes mais usadas (Boston Angel, Poppins Light e Regular)
 ## Verificações
 
 Renderização e schemas do tema; identidade/fontes e aviso 18+; navegação e filtros combinados, inclusive paginação; faixas de preço; disponibilidade e vendas sob demanda autorizadas; adicionar ao carrinho; compra rápida até a navegação de checkout; descontos nativos; cotação de frete com preço/prazo retornados e preservação do carrinho; ausência de rolagem horizontal em celular, tablet e desktop. Nenhum pedido foi pago ou finalizado.
+
+## Conferência da loja publicada — 6 de dezembro de 2026
+
+Versão `c190c93`, sincronizada na Shopify. Home conferida em 390, 1024 e 1440 px, sem rolagem horizontal; favicon original selecionado preservado; quatro benefícios, quatro grupos no rodapé e nove produtores. A faixa até R$ 60 retornou somente preços até esse limite, incluindo R$ 60,00.
+
+Em uma sessão de teste isolada, foram adicionados dois Ponto Nero Celebration Rosé e quatro Ponto Nero Celebration Moscatel. O carrinho nativo retornou R$ 294,00 brutos, desconto real de R$ 14,70 e subtotal de R$ 279,30. Ao reduzir para cinco garrafas pelo seletor da loja, a Shopify retirou o desconto. A navegação chegou à página real de checkout, sem finalizar pedido.
+
+Para o CEP 85854-320, a integração retornou Jadlog Package a R$ 19,00 para uma unidade e R$ 24,41 para o carrinho com seis unidades. São resultados da consulta realizada, não tarifas fixas. A resposta não trouxe prazo: o tema informou corretamente “Prazo informado no checkout”. O carrinho usado na verificação foi esvaziado ao terminar.
