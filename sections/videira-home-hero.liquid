@@ -1,6 +1,6 @@
-{{ 'videira-campaigns.css' | asset_url | stylesheet_tag }}
+{% render 'section-customization', section: section %}
 <section id="{{ section.settings.anchor | default: 'monte-sua-caixa' | escape }}" class="mi-hero vm-campaigns vm-editorial-campaigns vm-videira-campaigns" style="--campaign-height:{{ section.settings.desktop_height | default: 360 }}px;--campaign-mobile-height:{{ section.settings.mobile_height | default: 280 }}px" data-banner-slider data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}">
-<h1 class="vm-sr-only">{{ section.settings.page_heading | escape }}</h1>
+
 <div class="mi-hero-stage vm-campaign-stage">
 {% for block in section.blocks %}
 {% liquid
@@ -21,8 +21,16 @@
  assign bottle_3_width = 286
  capture campaign_link
   echo routes.all_products_collection_url
+  echo '?view=descobrir&modo=montar-caixa'
  endcapture
- if campaign_style == 'arrivals'
+ if campaign_style == 'welcome'
+  assign campaign_class = 'vm-welcome-banner'
+  assign campaign_eyebrow = 'VIDEIRA VINHOTECA'
+  assign campaign_headline = 'Bons vinhos. Todos os dias.'
+  assign campaign_text = 'Descubra rótulos selecionados com preços que cabem no seu cotidiano.'
+  assign campaign_cta = 'EXPLORAR VINHOS'
+  assign campaign_link = routes.all_products_collection_url
+ elsif campaign_style == 'arrivals'
   assign campaign_class = 'vm-arrivals-banner'
   assign campaign_eyebrow = 'DESCOBERTAS NA VIDEIRA'
   assign campaign_headline = 'Acabou de chegar'
@@ -62,6 +70,14 @@
  assign campaign_link = block.settings.link | default: campaign_link | strip
  assign background_desktop = 'videira-campaign-' | append: campaign_style | append: '-desktop.webp'
  assign background_mobile = 'videira-campaign-' | append: campaign_style | append: '-mobile.webp'
+ if campaign_style == 'welcome'
+  assign background_desktop = 'videira-campaign-arrivals-desktop.webp'
+  assign background_mobile = 'videira-campaign-arrivals-mobile.webp'
+ endif
+ assign bottle_loading = 'lazy'
+ if section.settings.primary_banner and forloop.first
+  assign bottle_loading = 'eager'
+ endif
  assign integrated_festive = false
  if campaign_style == 'festive' and block.settings.product_one == blank and block.settings.image == blank and block.settings.mobile_image == blank
   assign integrated_festive = true
@@ -70,26 +86,26 @@
  endif
 %}
 <div data-banner-slide{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
-<a class="vm-campaign vm-campaign--{{ campaign_style }} {{ campaign_class }}{% if integrated_festive %} vm-campaign--integrated{% endif %}{% if block.settings.image or block.settings.mobile_image %} vm-campaign--custom{% endif %}" href="{{ campaign_link | escape }}"{% if integrated_festive %} style="--scene-desktop:url('{{ background_desktop | asset_url }}');--scene-mobile:url('{{ background_mobile | asset_url }}')" aria-label="{{ campaign_headline | escape }} — Ponto Nero Celebration Moscatel Rosé. Ver espumantes e frisantes"{% endif %}>
+<a class="vm-campaign vm-campaign--{{ campaign_style }} {{ campaign_class }}{% if integrated_festive %} vm-campaign--integrated{% endif %}{% if block.settings.image or block.settings.mobile_image %} vm-campaign--custom{% endif %}" draggable="false" href="{{ campaign_link | escape }}"{% if integrated_festive %} style="--scene-desktop:url('{{ background_desktop | asset_url }}');--scene-mobile:url('{{ background_mobile | asset_url }}')" aria-label="{{ campaign_headline | escape }} — Ponto Nero Celebration Moscatel Rosé. Ver espumantes e frisantes"{% endif %}>
 <picture class="vm-campaign-backdrop" aria-hidden="true">
 {% if block.settings.image or block.settings.mobile_image %}
 <source media="(max-width:760px)" srcset="{% if block.settings.mobile_image %}{{ block.settings.mobile_image | image_url: width: 1000 }}{% else %}{{ block.settings.image | image_url: width: 1000 }}{% endif %}">
-{{ block.settings.image | default: block.settings.mobile_image | image_url: width: 1800 | image_tag: alt: '', loading: 'eager', draggable: 'false' }}
+{{ block.settings.image | default: block.settings.mobile_image | image_url: width: 1800 | image_tag: alt: '', loading: bottle_loading, draggable: 'false' }}
 {% else %}
 <source media="(max-width:760px)" srcset="{{ background_mobile | asset_url }}">
-<img src="{{ background_desktop | asset_url }}" alt="" width="1800" height="600" loading="eager" draggable="false">
+<img src="{{ background_desktop | asset_url }}" alt="" width="1800" height="600" loading="{% if section.settings.primary_banner and forloop.first %}eager{% else %}lazy{% endif %}" draggable="false">
 {% endif %}
 </picture>
 {% unless block.settings.image or block.settings.mobile_image %}
 {% unless integrated_festive %}
 <div class="vm-campaign-art">
-{% render 'campaign-bottle', bottle_product: block.settings.product_one, fallback_asset: bottle_1_asset, fallback_title: bottle_1_title, photo_width: bottle_1_width, position: 'one' %}
+{% render 'campaign-bottle', bottle_product: block.settings.product_one, fallback_asset: bottle_1_asset, fallback_title: bottle_1_title, photo_width: bottle_1_width, position: 'one', loading: bottle_loading %}
 {% unless campaign_style == 'festive' %}
 {% if campaign_style != 'arrivals' or block.settings.product_two %}
-{% render 'campaign-bottle', bottle_product: block.settings.product_two, fallback_asset: bottle_2_asset, fallback_title: bottle_2_title, photo_width: bottle_2_width, position: 'two' %}
+{% render 'campaign-bottle', bottle_product: block.settings.product_two, fallback_asset: bottle_2_asset, fallback_title: bottle_2_title, photo_width: bottle_2_width, position: 'two', loading: bottle_loading %}
 {% endif %}
 {% if campaign_style == 'boxes' or block.settings.product_three %}
-{% render 'campaign-bottle', bottle_product: block.settings.product_three, fallback_asset: bottle_3_asset, fallback_title: bottle_3_title, photo_width: bottle_3_width, position: 'three' %}
+{% render 'campaign-bottle', bottle_product: block.settings.product_three, fallback_asset: bottle_3_asset, fallback_title: bottle_3_title, photo_width: bottle_3_width, position: 'three', loading: bottle_loading %}
 {% endif %}
 {% endunless %}
 </div>
@@ -97,14 +113,14 @@
 {% endunless %}
 <div class="vm-campaign-copy">
 {% if campaign_style == 'festive' %}
-<h2>{{ campaign_headline | escape }}</h2>
+{% if section.settings.primary_banner and forloop.first %}<h1>{{ campaign_headline | escape }}</h1>{% else %}<h2>{{ campaign_headline | escape }}</h2>{% endif %}
 <span class="vm-sr-only">{{ campaign_cta | escape }}</span>
 {% else %}
 <p class="vm-campaign-eyebrow">{{ campaign_eyebrow | escape }}</p>
 {% assign title_split = 2 %}{% if campaign_style == 'arrivals' or campaign_style == 'festive' %}{% assign title_split = 1 %}{% endif %}
 {% assign title_words = campaign_headline | split: ' ' %}
-<h2><span>{{ title_words | slice: 0, title_split | join: ' ' | escape }}</span> <span>{{ title_words | slice: title_split, 30 | join: ' ' | escape }}</span></h2>
-{% if campaign_style == 'boxes' %}
+{% if section.settings.primary_banner and forloop.first %}<h1>{% else %}<h2>{% endif %}<span>{{ title_words | slice: 0, title_split | join: ' ' | escape }}</span> <span>{{ title_words | slice: title_split, 30 | join: ' ' | escape }}</span>{% if section.settings.primary_banner and forloop.first %}</h1>{% else %}</h2>{% endif %}
+{% if campaign_style == 'boxes' and settings.box_discount_enabled != false %}
 <p class="vm-campaign-offer"><strong>{{ block.settings.offer | default: '5% OFF' | escape }}</strong><span>{{ block.settings.payment | default: 'pagando no Pix ou crédito à vista' | escape }}</span></p>
 <p class="vm-campaign-description">{{ block.settings.conditions | default: campaign_text | escape }}</p>
 {% else %}
@@ -116,12 +132,26 @@
 </div></a></div>
 {% endfor %}
 </div>
-<div class="mi-banner-dots">{% for block in section.blocks %}<button type="button" data-banner-dot="{{ forloop.index0 }}" aria-label="Mostrar banner {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>
+{% if section.blocks.size > 1 %}<div class="mi-banner-dots">{% for block in section.blocks %}<button type="button" data-banner-dot="{{ forloop.index0 }}" aria-label="Mostrar banner {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>{% endif %}
 </section>
+{% if section.settings.show_case_progress %}{% render 'case-progress' %}{% endif %}
 {% schema %}
 {
   "name": "Videira · Banners",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "primary_banner",
+      "label": "Banner principal com título H1",
+      "default": false,
+      "info": "Ative somente no banner principal da página para manter um único H1."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_case_progress",
+      "label": "Mostrar progresso da caixa",
+      "default": false
+    },
     {
       "type": "text",
       "id": "page_heading",
@@ -168,6 +198,71 @@
       "step": 10,
       "unit": "px",
       "default": 280
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
     }
   ],
   "presets": [
@@ -212,6 +307,10 @@
           "label": "Arte padrão",
           "default": "boxes",
           "options": [
+            {
+              "value": "welcome",
+              "label": "Bons vinhos. Todos os dias."
+            },
             {
               "value": "boxes",
               "label": "Monte sua caixa"
@@ -310,7 +409,6 @@
         }
       ]
     }
-  ],
-  "limit": 1
+  ]
 }
 {% endschema %}

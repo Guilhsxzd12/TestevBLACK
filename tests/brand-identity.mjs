@@ -12,7 +12,7 @@ try{
   p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>sessionStorage.setItem('videira-age-session-v1','1'));
   await p.goto(base,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
-  await p.locator('[data-banner-slider]').dispatchEvent('videira:pause-banner');
+  await p.locator('[data-banner-slider]').first().dispatchEvent('videira:pause-banner');
   await font(p,'body','Poppins',300);
   await font(p,'.vm-section-heading h2','Boston Angel',400);
   await font(p,'.vm-section-heading>p','Poppins',400);
@@ -25,13 +25,13 @@ try{
   assert.equal(await p.locator('link[rel="icon"]').count(),0,'no favicon selected in this fixture');
   assert.equal(await p.locator('link[rel="apple-touch-icon"]').count(),0);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  for(let i=0;i<3;i++){
-   await p.locator('[data-banner-dot="'+i+'"]').click();const slide=p.locator('[data-banner-slide]').nth(i),box=await slide.boundingBox(),cta=await slide.locator('.vm-campaign-cta').boundingBox();
-   assert.ok(cta.x>=box.x&&cta.x+cta.width<=box.x+box.width&&cta.y>=box.y&&cta.y+cta.height<=box.y+box.height,'campaign action fits '+width+' / '+i);
+  for(let i=0;i<2;i++){
+   await p.locator('[data-banner-dot="'+i+'"]').click();const slide=p.locator('[data-banner-slide]').nth(i),box=await slide.boundingBox();
+   if(await slide.locator('.vm-campaign-cta').count()){const cta=await slide.locator('.vm-campaign-cta').boundingBox();assert.ok(cta.x>=box.x&&cta.x+cta.width<=box.x+box.width&&cta.y>=box.y&&cta.y+cta.height<=box.y+box.height,'campaign action fits '+width+' / '+i);}
   }
   await p.goto(base+'/products/origem',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
   await font(p,'.pd-summary h1','Boston Angel',400);
-  await font(p,'.pd-identity h2','Poppins',400);
+  await font(p,'.pd-price strong','Poppins',400);
   await font(p,'.pd-technical-row h3','Poppins',400);
   await font(p,'.pd-technical-row p','Poppins',300);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

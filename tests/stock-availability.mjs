@@ -17,8 +17,8 @@ const overselling=make(92,true,0,'continue');
 const untracked=make(93,false,0);
 const positive=make(94,true,5);
 const negative=make(95,true,-2,'continue');
-const mixed=make(96,true,0,'continue');mixed.has_only_default_variant=false;
-mixed.variants.push({...positive.variants[0],id:962,title:'Com estoque'});
+const mixed=make(96,true,0,'deny');mixed.has_only_default_variant=false;
+mixed.variants.push({...positive.variants[0],inventory_quantity:8,id:962,title:'Com estoque'});
 mixed.variants[0].title='Sem estoque';
 const products=[empty,overselling,untracked,positive,negative,mixed];
 const collection={...globals('collection').collection,products,products_count:products.length};
@@ -49,38 +49,38 @@ try {
   await page.locator('[data-discovery-status][data-complete=true]').waitFor();
   const cards=page.locator('[data-discovery-results] .vm-product-card');
   assert.equal(await cards.count(),6,'zero stock must not disappear from the catalog');
-  for(const title of ['Vinho 91','Vinho 92','Vinho 95']){
+  for(const title of ['Vinho 91']){
    const card=cards.filter({has:page.locator('h3',{hasText:title})});
    assert.ok(await card.locator('.vm-stock-ribbon').isVisible());
    assert.equal(await card.locator('button[type=submit]').count(),0);
    assert.ok(await card.locator('.vm-card-title').isVisible());
   }
-  for(const title of ['Vinho 93','Vinho 94','Vinho 96'])assert.equal(await cards.filter({has:page.locator('h3',{hasText:title})}).locator('.vm-stock-ribbon:visible').count(),0);
+  for(const title of ['Vinho 92','Vinho 93','Vinho 94','Vinho 95','Vinho 96'])assert.equal(await cards.filter({has:page.locator('h3',{hasText:title})}).locator('.vm-stock-ribbon:visible').count(),0);
   await page.goto(base+'/collections/all?view=descobrir&disponivel=1');
   await page.locator('[data-discovery-status][data-complete=true]').waitFor();
-  assert.equal(await page.locator('[data-discovery-results] .vm-product-card').count(),3);
+  assert.equal(await page.locator('[data-discovery-results] .vm-product-card').count(),5);
   await page.goto(base+'/stock-home');
-  assert.equal(await page.locator('#boas-compras .vm-product-card').count(),6,'home shelf retains exhausted wines');
+  assert.equal(await page.locator('#selecao .vm-product-card').count(),6,'home shelf retains exhausted wines');
   await page.goto(base+'/products/stock-direct');
   assert.ok(await page.locator('[data-product-stock-ribbon]').isVisible());
-  assert.ok(await page.locator('[data-product-submit]').isDisabled());
+  assert.ok(await page.locator('[data-product-submit]').first().isDisabled());
   await page.locator('#videira-product-form').dispatchEvent('submit');assert.equal(addCalls,0);
   await page.locator('#variant-select').selectOption('962');
   assert.ok(await page.locator('[data-product-stock-ribbon]').isHidden());
-  assert.ok(await page.locator('[data-product-submit]').isEnabled());
+  assert.ok(await page.locator('[data-product-submit]').first().isEnabled());
   // A pending add for an available variant must not re-enable a zero-stock choice.
   holdAdd=true;const heldRequest=new Promise(resolve=>notifyAdd=resolve);
-  await page.locator('[data-product-submit]').click();await heldRequest;
+  await page.locator('[data-product-submit]').first().click();await heldRequest;
   await page.locator('#variant-select').selectOption('960');releaseAdd();holdAdd=false;
   await page.waitForFunction(()=>!document.querySelector('[data-product-submit]').hasAttribute('aria-busy'));
 
   assert.ok(await page.locator('[data-product-stock-ribbon]').isVisible());
-  assert.ok(await page.locator('[data-product-submit]').isDisabled());
+  assert.ok(await page.locator('[data-product-submit]').first().isDisabled());
   await page.goto(base+'/products/stock-mixed');
-  assert.equal(await page.locator('#variant-select').inputValue(),'962','default variant must have positive or untracked stock');
+  assert.equal(await page.locator('#variant-select').inputValue(),'962','default variant must have Shopify-authorized availability');
   await page.goto(base+'/products/stock-restored');
   assert.ok(await page.locator('[data-product-stock-ribbon]').isHidden());
-  assert.ok(await page.locator('[data-product-submit]').isEnabled());
+  assert.ok(await page.locator('[data-product-submit]').first().isEnabled());
   await page.goto(base+'/collections/all?view=descobrir&modo=caixas');
   await page.locator('[data-discovery-status][data-complete=true]').waitFor();
   const box=page.locator('[data-discovery-results] [data-kit-card]');
@@ -92,6 +92,6 @@ try {
   assert.ok(await box.locator('button[type=submit]').isEnabled());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.close();
-  console.log('PASS stock '+width+': tracked zero/negative stays visible; overselling blocked; untracked zero available; variants, restock, kits and availability filter consistent');
+  console.log('PASS stock '+width+': tracked zero/negative stays visible; merchant-authorized backorders allowed; untracked zero available; variants, restock, kits and availability filter consistent');
  }
 } finally {await browser.close();}

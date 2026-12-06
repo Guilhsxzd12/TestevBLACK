@@ -21,6 +21,9 @@ for p in list((root / 'templates').glob('*.json')) + list((root / 'sections').gl
     template = json.loads(p.read_text())
     assert set(template['order']) == set(template['sections']), p
     assert len(template['order']) == len(set(template['order'])), p
+    for section_type in {s['type'] for s in template['sections'].values()}:
+        limit = sections[section_type].get('limit', 50)
+        assert sum(s['type'] == section_type for s in template['sections'].values()) <= limit, (p, section_type, 'Limite de instâncias')
     for section in template['sections'].values():
         schema = sections[section['type']]
         settings = {s['id']: s for s in schema.get('settings', []) if 'id' in s}
@@ -33,6 +36,9 @@ for p in list((root / 'templates').glob('*.json')) + list((root / 'sections').gl
         assert set(section.get('block_order', [])) == set(blocks), p
         block_types = {b['type']: b for b in schema.get('blocks', [])}
         for block in blocks.values():
+            if block['type'].startswith('shopify://apps/'):
+                assert '@app' in block_types, (p, 'Bloco de app sem suporte na seção')
+                continue
             allowed = {s['id'] for s in block_types[block['type']].get('settings', []) if 'id' in s}
             assert set(block.get('settings', {})) <= allowed, p
     checks += 1

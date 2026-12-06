@@ -94,5 +94,46 @@
         "content": "Os valores devem corresponder à regra automática criada em Descontos na Shopify. O tema não cria descontos no checkout."
       }
     ]
+  },
+  {
+    "name": "Videira — Compras",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "payment_terms_text",
+        "label": "Condições reais de pagamento",
+        "info": "Deixe vazio para não anunciar condições. Preencha somente o que está ativo no checkout."
+      },
+      {
+        "type": "textarea",
+        "id": "dispatch_text",
+        "label": "Informações reais de expedição",
+        "info": "Informe o prazo praticado pela operação, sem incluir o tempo de transporte.",
+        "default": "Operamos com aquisição sob demanda junto aos fornecedores. Consulte a entrega para o seu CEP antes de concluir a compra."
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram oficial",
+        "default": "https://www.instagram.com/videiravinhotecabr/"
+      },
+      {
+        "type": "url",
+        "id": "facebook_url",
+        "label": "Facebook oficial"
+      },
+      {
+        "type": "text",
+        "id": "seo_home_title",
+        "label": "Título SEO da página inicial",
+        "default": "Videira Vinhoteca — Bons vinhos. Todos os dias."
+      },
+      {
+        "type": "textarea",
+        "id": "seo_home_description",
+        "label": "Descrição SEO da página inicial",
+        "default": "Descubra vinhos selecionados com preços que cabem no seu cotidiano. Compre online na Videira Vinhoteca, com envio para todo o Brasil."
+      }
+    ]
   }
 ]

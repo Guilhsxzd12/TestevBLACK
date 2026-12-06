@@ -5,6 +5,11 @@
   when 'type'
    assign keys = 'tipo_de_vinho,tipo_do_vinho,wine_type,tipo'
    assign standard_key = 'wine-variety'
+  when 'vintage'
+   assign keys = 'safra,vintage,ano_da_safra,ano'
+   assign standard_key = 'wine-vintage'
+  when 'producer'
+   assign keys = 'produtor,producer,vinicola,vin_cola'
   when 'body'
    assign keys = 'corpo,intensidade,wine_body,estrutura'
    assign standard_key = 'wine-body'
@@ -137,6 +142,7 @@
  {%- assign wine_title = product.title | downcase | replace: 'carménére', 'carménère' -%}{%- assign grape_names = 'Cabernet Sauvignon,Sauvignon Blanc,Chardonnay,Chenin Blanc,Pinot Noir,Malbec,Merlot,Syrah,Shiraz,Tannat,Tempranillo' | split: ',' -%}{%- assign separator = '' -%}
  {%- for grape in grape_names -%}{%- assign token = grape | downcase -%}{%- if wine_title contains token -%}{{- separator -}}{{- grape -}}{%- assign separator = ', ' -%}{%- endif -%}{%- endfor -%}
  {%- if separator == '' -%}{%- if wine_title contains 'carménère' or wine_title contains 'carmenere' or wine_title contains 'carmenérè' -%}Carménère{%- elsif wine_title contains 'moscatel' -%}Moscatel{%- endif -%}{%- endif -%}
+{%- elsif field == 'producer' -%}{{- product.vendor | escape -}}
 {%- elsif field == 'type' -%}
  {%- assign type_title = product.title | downcase -%}{%- if product.type != blank -%}{{- product.type | escape -}}{%- elsif type_title contains 'espumante' -%}Espumante{%- if type_title contains 'rosé' or type_title contains 'rose' -%}, Rosé{%- endif -%}{%- elsif type_title contains 'frisante' -%}Frisante{%- endif -%}
 {%- elsif field == 'region' -%}

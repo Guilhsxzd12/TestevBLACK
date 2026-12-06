@@ -38,3 +38,7 @@ Videira personalized campaign collection (December 2026):
 - Campaign typography is live Boston Angel from the merchant-supplied font. Campaign copy, links, product choices, custom backgrounds and responsive heights remain editable in the Shopify section.
 
 - Year-end lighting revision: the supplied Ponto Nero Celebration Moscatel Rosé photograph was used as reference for a unified retouched studio scene with matching burgundy bounce light, a contact/cast shadow and short floor reflection. Separate desktop and mobile artwork are encoded as festive-scene WebP files. The original label is the product reference; typography outside the packaging remains live Boston Angel. Selecting a different product in the editor retains the independent-photo fallback.
+
+Commerce optimization (December 2026):
+- Boston Angel and Poppins 300/400/600/700 were re-encoded losslessly as WOFF from the existing merchant/OFL font files. cmap, hmtx, GPOS and GSUB tables and glyph order were verified unchanged. The original OTF/TTF files remain available.
+- Existing campaign artwork, original logo and all nine merchant producer logos are retained. The new introductory campaign reuses the existing Videira botanical background and real catalog bottle photographs.

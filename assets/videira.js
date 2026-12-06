@@ -69,13 +69,15 @@
       const form = event.target.closest('[data-shopify-add]');
       if (!form) return;
       event.preventDefault();
-      const button = form.querySelector('[type="submit"]');
-      if (button.disabled) return;
+      const button = event.submitter || form.querySelector('[type="submit"]');
+      const buyNow = button.hasAttribute('data-buy-now');
+      if (form.dataset.submitting === 'true' || button.disabled || form.dataset.stockAvailable === 'false' || form.dataset.quantityValid === 'false') return;
       const localStatus = form.querySelector('[data-add-status]');
       if (localStatus) localStatus.textContent = '';
+      form.dataset.submitting='true';
       button.disabled = true;
       button.setAttribute('aria-busy', 'true');
-      const stay=form.hasAttribute('data-cart-stay');
+      const stay=form.hasAttribute('data-cart-stay')&&!buyNow;
       let added = false;
       try {
         const response = await fetch(root + 'cart/add.js', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
@@ -84,8 +86,8 @@
         added = true;
         report(config.added);
         if (localStatus) localStatus.textContent = config.added;
-        if(stay){
-          try{const response=await fetch(root+'cart.js',{headers:{Accept:'application/json'}});if(response.ok){const cart=await response.json();document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=String(cart.item_count);el.hidden=cart.item_count===0;});document.dispatchEvent(new CustomEvent('videira:cart-updated',{detail:{count:cart.item_count}}));}}catch{}
+        if(buyNow){window.location.assign(root+'checkout');}else if(stay){
+          try{const response=await fetch(root+'cart.js',{headers:{Accept:'application/json'}});if(response.ok){const cart=await response.json();document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=String(cart.item_count);el.hidden=cart.item_count===0;});document.dispatchEvent(new CustomEvent('videira:cart-updated',{detail:{count:cart.item_count,cart}}));}}catch{}
           report(config.added,true);
           const label=button.querySelector('[data-card-add-label]');if(label){label.textContent='Pronto';setTimeout(()=>{if(label.isConnected)label.textContent='Adicionar';},1600);}
         }else window.location.assign(config.cart);
@@ -94,7 +96,7 @@
         report(message);
         if (localStatus) localStatus.textContent = message;
         if (added&&!stay) window.location.assign(config.cart);
-      } finally { button.disabled = form.dataset.stockAvailable === 'false' || form.dataset.quantityValid === 'false'; button.removeAttribute('aria-busy'); }
+      } finally { delete form.dataset.submitting;button.disabled = form.dataset.stockAvailable === 'false' || form.dataset.quantityValid === 'false'; button.removeAttribute('aria-busy'); }
     });
     let menu, mobile;
     const initializeMenu = () => {
@@ -145,12 +147,12 @@
       select.addEventListener('change', () => {
         const variant = variants.find(item => String(item.id) === select.value);
         if (!variant) return;
-        document.querySelector('[data-product-price]').textContent = variant.price;
+        document.querySelectorAll('[data-product-price],[data-mobile-price]').forEach(el=>el.textContent=variant.price);
         const compare = document.querySelector('[data-product-compare]'); compare.textContent = variant.compare; compare.hidden = !variant.on_sale;
         select.form.dataset.stockAvailable = String(variant.available);
-        document.querySelector('[data-product-submit]').disabled = !variant.available;
+        document.querySelectorAll('[data-product-submit],[data-buy-now]').forEach(el=>el.disabled=!variant.available);
         const stockRibbon = document.querySelector('[data-product-stock-ribbon]'); if (stockRibbon) stockRibbon.hidden = variant.available;
-        document.querySelector('[data-product-button-label]').textContent = variant.available ? (document.querySelector('[data-product-submit]')?.dataset.productBuyLabel || config.add) : config.soldOut;
+        document.querySelectorAll('[data-product-submit]').forEach(button=>{const label=button.querySelector('[data-product-button-label]');if(label)label.textContent=variant.available?(button.dataset.productBuyLabel||config.add):config.soldOut;});
         const qty = document.getElementById('product-quantity'); qty.min = variant.min; qty.step = variant.step; qty.value = variant.min;
         if (variant.max) qty.max = variant.max; else qty.removeAttribute('max');
         if (variant.image) setImage(variant.image);

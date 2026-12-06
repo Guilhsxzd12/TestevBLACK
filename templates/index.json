@@ -3,30 +3,16 @@
     "banners": {
       "type": "videira-home-hero",
       "blocks": {
-        "black": {
+        "welcome": {
           "type": "banner",
           "settings": {
-            "title": "Monte sua caixa — 5% OFF a partir de 6 garrafas",
-            "style": "boxes",
-            "link": "",
-            "payment": "pagando no Pix ou crédito à vista",
-            "conditions": "Escolha 6 garrafas ou mais.",
-            "note": "Confira as condições no checkout.",
-            "headline": "Monte sua caixa",
-            "button_label": "Montar minha caixa",
-            "eyebrow": "SUA SELEÇÃO, DO SEU JEITO"
-          }
-        },
-        "arrivals": {
-          "type": "banner",
-          "settings": {
-            "title": "Acabou de chegar — Novidades no catálogo Videira",
-            "style": "arrivals",
-            "link": "",
-            "headline": "Acabou de chegar",
-            "eyebrow": "DESCOBERTAS NA VIDEIRA",
-            "description": "Novos rótulos. Novas histórias à mesa.",
-            "button_label": "Conhecer novidades"
+            "style": "welcome",
+            "title": "Bons vinhos. Todos os dias.",
+            "headline": "Bons vinhos. Todos os dias.",
+            "eyebrow": "VIDEIRA VINHOTECA",
+            "description": "Descubra rótulos selecionados com preços que cabem no seu cotidiano.",
+            "button_label": "EXPLORAR VINHOS",
+            "link": "/collections/all"
           }
         },
         "festive": {
@@ -42,17 +28,17 @@
         }
       },
       "block_order": [
-        "black",
-        "arrivals",
+        "welcome",
         "festive"
       ],
       "settings": {
-        "page_heading": "Videira Vinhoteca — a sua seleção de vinhos",
-        "anchor": "monte-sua-caixa",
-        "autoplay": true,
+        "page_heading": "Bons vinhos. Todos os dias.",
+        "anchor": "destaques",
+        "autoplay": false,
         "interval": 6,
         "desktop_height": 360,
-        "mobile_height": 280
+        "mobile_height": 280,
+        "primary_banner": true
       }
     },
     "categories": {
@@ -61,7 +47,7 @@
         "category0": {
           "type": "category",
           "settings": {
-            "title": "SELEÇÃO MALBEC",
+            "title": "PARA O JANTAR",
             "link": "",
             "style": "malbec"
           }
@@ -69,7 +55,7 @@
         "category1": {
           "type": "category",
           "settings": {
-            "title": "NOVIDADES",
+            "title": "PARA DESCOBRIR",
             "link": "",
             "style": "new"
           }
@@ -85,8 +71,8 @@
         "category4": {
           "type": "category",
           "settings": {
-            "title": "CAIXAS E KITS",
-            "link": "",
+            "title": "PARA COMPARTILHAR",
+            "link": "/collections/all?view=descobrir&modo=montar-caixa",
             "style": "kits"
           }
         }
@@ -98,7 +84,8 @@
         "category4"
       ],
       "settings": {
-        "label": "Seleções de vinho"
+        "label": "Seleções de vinho",
+        "title": "Vinhos para diferentes ocasiões"
       }
     },
     "pairings": {
@@ -254,7 +241,8 @@
         "collection": "",
         "limit": 6,
         "button_label": "VER VINHOS POR PREÇO"
-      }
+      },
+      "disabled": true
     },
     "origins_story": {
       "type": "videira-home-editorial",
@@ -267,7 +255,8 @@
         "image_alt": "Paisagem de vinhedos",
         "button_label": "Explore as origens",
         "link": ""
-      }
+      },
+      "disabled": true
     },
     "newest": {
       "type": "videira-home-shelf",
@@ -280,7 +269,8 @@
         "newest_first": true,
         "button_label": "VER TODOS OS VINHOS",
         "link": ""
-      }
+      },
+      "disabled": true
     },
     "countries": {
       "type": "videira-home-countries",
@@ -422,18 +412,206 @@
         "image_alt": "Vinhedos e suas origens",
         "button_label": "Conheça",
         "link": ""
+      },
+      "disabled": true
+    },
+    "benefits": {
+      "type": "videira-benefits",
+      "blocks": {
+        "0": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "text": "Envio nacional"
+          }
+        },
+        "1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "text": "Compra segura"
+          }
+        },
+        "2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "glass",
+            "text": "Vinhos selecionados"
+          }
+        },
+        "3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "text": "Atendimento personalizado"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "settings": {}
+    },
+    "prices": {
+      "type": "videira-price-ranges",
+      "blocks": {
+        "0": {
+          "type": "range",
+          "settings": {
+            "title": "Vinhos até R$ 40",
+            "minimum": "0",
+            "maximum": "40"
+          }
+        },
+        "1": {
+          "type": "range",
+          "settings": {
+            "title": "Vinhos até R$ 60",
+            "minimum": "0",
+            "maximum": "60"
+          }
+        },
+        "2": {
+          "type": "range",
+          "settings": {
+            "title": "Vinhos até R$ 100",
+            "minimum": "0",
+            "maximum": "100"
+          }
+        },
+        "3": {
+          "type": "range",
+          "settings": {
+            "title": "Vinhos acima de R$ 100",
+            "minimum": "100.01",
+            "maximum": "0"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "settings": {}
+    },
+    "case_banner": {
+      "type": "videira-home-hero",
+      "blocks": {
+        "case": {
+          "type": "banner",
+          "settings": {
+            "title": "Monte sua caixa — 5% OFF a partir de 6 garrafas",
+            "style": "boxes",
+            "link": "",
+            "payment": "pagando no Pix ou crédito à vista",
+            "conditions": "Escolha 6 garrafas ou mais.",
+            "note": "Confira as condições no checkout.",
+            "headline": "Monte sua caixa",
+            "button_label": "Montar minha caixa",
+            "eyebrow": "SUA SELEÇÃO, DO SEU JEITO"
+          }
+        }
+      },
+      "block_order": [
+        "case"
+      ],
+      "settings": {
+        "primary_banner": false,
+        "show_case_progress": true,
+        "anchor": "monte-sua-caixa",
+        "autoplay": false,
+        "interval": 6,
+        "desktop_height": 320,
+        "mobile_height": 280
       }
+    },
+    "wine_types": {
+      "type": "videira-wine-types",
+      "blocks": {
+        "0": {
+          "type": "wine_type",
+          "settings": {
+            "title": "Tinto",
+            "type": "Tinto"
+          }
+        },
+        "1": {
+          "type": "wine_type",
+          "settings": {
+            "title": "Branco",
+            "type": "Branco"
+          }
+        },
+        "2": {
+          "type": "wine_type",
+          "settings": {
+            "title": "Rosé",
+            "type": "Rosé"
+          }
+        },
+        "3": {
+          "type": "wine_type",
+          "settings": {
+            "title": "Espumante",
+            "type": "Espumante"
+          }
+        },
+        "4": {
+          "type": "wine_type",
+          "settings": {
+            "title": "Frisante",
+            "type": "Frisante"
+          }
+        }
+      },
+      "block_order": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "settings": {}
+    },
+    "sparkling": {
+      "type": "videira-home-shelf",
+      "settings": {
+        "title": "Espumantes para brindar",
+        "subtitle": "Pequenas celebrações também merecem um bom vinho.",
+        "anchor": "espumantes",
+        "wine_filter": "Espumante",
+        "limit": 8,
+        "button_label": "EXPLORAR ESPUMANTES",
+        "link": "/collections/all?view=descobrir&tipo=Espumante"
+      }
+    },
+    "reviews": {
+      "type": "videira-reviews",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
     }
   },
   "order": [
     "banners",
+    "benefits",
+    "prices",
     "selection",
+    "case_banner",
     "categories",
+    "wine_types",
+    "sparkling",
     "pairings",
-    "good_buys",
-    "newest",
     "countries",
     "producers",
+    "reviews",
+    "good_buys",
+    "newest",
     "origins_story",
     "brand_story"
   ]

@@ -78,7 +78,7 @@ assert.ok(blendHTML.includes('Sem álcool'));
 assert.ok(blendHTML.includes('Chardonnay, Pinot Noir'));
 assert.ok(blendHTML.includes('Peixes grelhados'));
 assert.equal(blendHTML.includes('<h3>Amadurecimento</h3>'),false);
-assert.ok(blendHTML.includes('pd-location'));
+assert.ok(blendHTML.includes('<h3>País</h3>'));
 assert.equal(blendHTML.includes('Comprar no WhatsApp'),false);
 const cleanHeader=await renderSection('videira-header',globals('index'));
 assert.ok(cleanHeader.includes('Frisante'));
@@ -104,7 +104,7 @@ const volumeProduct=structuredClone(globals('product').product);
 for(const [value,expected] of [['750','750 ml'],['1500 ml','1500 ml'],['1,5 L','1,5 L']]){
  volumeProduct.metafields.custom.volume={value};
  const rendered=await renderSection('main-product',{...globals('product'),product:volumeProduct});
- assert.ok(rendered.includes('<span>'+expected+'</span>'));
+ assert.ok(rendered.includes('<p>'+expected+'</p>'));
 }
 console.log('PASS wine volume includes unit without doubling an existing ml/L suffix');
 // Case purchases preserve actual bottle quantities and cart steps.
