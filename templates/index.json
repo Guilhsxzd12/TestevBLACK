@@ -12,25 +12,6 @@
     "banners": {
       "type": "videira-home-hero",
       "blocks": {
-        "welcome": {
-          "type": "banner",
-          "settings": {
-            "title": "Bons vinhos. Todos os dias.",
-            "style": "welcome",
-            "product_one": "",
-            "product_two": "",
-            "product_three": "",
-            "link": "/collections/all",
-            "eyebrow": "VIDEIRA VINHOTECA",
-            "headline": "Bons vinhos. Todos os dias.",
-            "description": "Descubra rótulos selecionados com preços que cabem no seu cotidiano.",
-            "offer": "5% OFF",
-            "payment": "pagando no Pix ou crédito à vista",
-            "conditions": "Escolha 6 garrafas ou mais.",
-            "button_label": "EXPLORAR VINHOS",
-            "note": "Confira os valores e as condições no checkout."
-          }
-        },
         "festive": {
           "type": "banner",
           "settings": {
@@ -52,7 +33,6 @@
         }
       },
       "block_order": [
-        "welcome",
         "festive"
       ],
       "settings": {
