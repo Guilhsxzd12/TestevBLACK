@@ -4,6 +4,10 @@ import json
 import re
 
 root = Path(__file__).resolve().parents[1]
+def read_shopify_json(file):
+    return json.loads(re.sub(r'\A\s*/\*[\s\S]*?\*/\s*', '', file.read_text()))
+
+
 sections = {}
 checks = 0
 for p in (root / 'sections').glob('*.liquid'):
@@ -18,7 +22,7 @@ for p in (root / 'sections').glob('*.liquid'):
     checks += 1
 
 for p in list((root / 'templates').glob('*.json')) + list((root / 'sections').glob('*-group.json')):
-    template = json.loads(p.read_text())
+    template = read_shopify_json(p)
     assert set(template['order']) == set(template['sections']), p
     assert len(template['order']) == len(set(template['order'])), p
     for section_type in {s['type'] for s in template['sections'].values()}:
@@ -52,15 +56,14 @@ for p in root.rglob('*.liquid'):
     checks += 1
 
 for p in (root / 'config').glob('*.json'):
-    # Shopify's visual editor adds a standard generated-file comment header.
-    json.loads(re.sub(r'\A\s*/\*[\s\S]*?\*/\s*', '', p.read_text()))
+    read_shopify_json(p)
 for p in (root / 'locales').glob('*.json'):
-    json.loads(p.read_text())
+    read_shopify_json(p)
 css = (root / 'assets/videira-storefront.css').read_text()
 assert css.count('{') == css.count('}'), 'CSS novo com blocos desbalanceados'
 
 assert 'videira.vinhoteca' not in (root / 'sections/videira-footer.liquid').read_text()
-assert 'instagram.com/videiravinhotecabr/' in (root / 'sections/videira-footer.liquid').read_text()
+assert 'settings.instagram_url' in (root / 'sections/videira-footer.liquid').read_text()
 assert 'videira-storefront.css' in (root / 'layout/theme.liquid').read_text()
 print(f'PASS: {checks} verificações de arquivos, schemas e referências; JSON, assets, cards e Instagram.')
 
