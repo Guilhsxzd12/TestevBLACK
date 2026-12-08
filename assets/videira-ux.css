@@ -111,3 +111,12 @@
 #videira-store .ux-cart-stock-warning{font-size:12px;color:#651242;margin:8px 0}
 #videira-store button:disabled{cursor:not-allowed}
 #videira-store .ux-reviews>.ux-review-app{grid-column:1/-1}
+
+/* Product cards: intrinsic content height and aligned purchase controls. */
+#videira-store main .sf-wine-card.vm-product-card:not(.vm-kit-card){height:auto!important;min-height:var(--vm-card-height)!important;max-height:none!important;grid-template-rows:var(--vm-card-photo) 24px minmax(min-content,1fr);align-self:stretch}
+#videira-store .vm-product-card:not(.vm-kit-card)>.sf-wine-info{height:auto!important;grid-template-rows:minmax(min-content,1fr) auto;gap:10px!important;overflow:visible}
+#videira-store .vm-product-card:not(.vm-kit-card) .vm-card-details{height:auto!important;min-height:0!important;overflow:visible}
+#videira-store .vm-product-card:not(.vm-kit-card) .vm-card-title h3{height:auto!important;min-height:2.7em!important;max-height:none!important;display:block;overflow-wrap:anywhere}
+#videira-store .vm-product-card:not(.vm-kit-card) .vm-card-facts>p{grid-template-columns:max-content minmax(0,1fr);gap:5px}
+#videira-store .vm-product-card:not(.vm-kit-card) .vm-card-facts>p>strong{display:block;max-height:none!important;overflow:visible;overflow-wrap:anywhere}
+#videira-store .vm-product-card:not(.vm-kit-card) .vm-card-purchase{align-self:end}
