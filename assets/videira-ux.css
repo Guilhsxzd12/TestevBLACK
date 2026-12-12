@@ -411,3 +411,80 @@
 #videira-store .vm-desktop-nav .vm-nav-chevron > .vm-menu-icon {
   color: #111111 !important;
 }
+
+/* Editorial storefront layout: wide header, four portrait shortcuts and desktop catalog sidebar. */
+#videira-store .vm-header-main {
+  max-width: none;
+}
+#videira-store .vm-photo-copy :is(h1, h2) {
+  font-size: clamp(34px, 4.1vw, 62px);
+  letter-spacing: -.025em;
+}
+#videira-store .vm-editorial-categories > div:not(.vm-section-heading) {
+  width: min(900px, 100% - 32px);
+}
+#videira-store .vm-shelf .vm-section-heading h2 {
+  font-size: clamp(29px, 3.5vw, 52px);
+}
+#videira-store .vm-shelf .vm-section-heading p {
+  font-size: clamp(13px, 1.25vw, 18px);
+}
+#videira-store .vm-discovery h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(27px, 4vw, 48px) !important;
+  line-height: 1.11;
+}
+#videira-store .vm-discovery .vm-catalog-filter-panel,
+#videira-store .vm-discovery .vm-catalog-sort select {
+  border-color: #ddd8d5;
+  border-radius: 2px;
+}
+#videira-store .vm-discovery .vm-catalog-filter-panel summary {
+  color: #262124;
+}
+#videira-store .vm-discovery .vm-catalog-content {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  #videira-store .vm-photo-copy :is(h1, h2) {
+    font-size: clamp(24px, 7vw, 34px);
+  }
+}
+@media (min-width: 1024px) {
+  #videira-store .vm-discovery {
+    max-width: 1300px;
+  }
+  #videira-store .vm-catalog-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px 28px;
+    margin-block: 20px;
+  }
+  #videira-store .vm-catalog-toolbar {
+    display: contents;
+  }
+  #videira-store .vm-catalog-filter-panel {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  #videira-store .vm-catalog-sort {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  #videira-store .vm-catalog-sort select {
+    width: auto;
+  }
+  #videira-store .vm-catalog-content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #videira-store .vm-discovery-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -2,7 +2,10 @@
 (()=>{
  const root=document.querySelector('[data-discovery]');if(!root)return;const initial=new URLSearchParams(location.search);
  const requestedFacet=initial.get('faceta');
- if(['uva','produtor','tipo'].includes(requestedFacet))root.querySelector('[data-catalog-facets]').open=true;
+ const sidebar=root.querySelector('[data-catalog-facets]');
+ const wideCatalog=window.matchMedia('(min-width: 1024px)');
+ if(sidebar&& (wideCatalog.matches||['uva','produtor','tipo'].includes(requestedFacet)))sidebar.open=true;
+ wideCatalog.addEventListener('change',event=>{if(event.matches&&sidebar)sidebar.open=true;});
  if(initial.get('modo')==='pontuacoes'||initial.has('critico')||initial.has('nota')){location.replace(root.dataset.catalogUrl);return;}
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),typeKey=s=>({rosado:'rose',rosada:'rose',espumantes:'espumante',tintos:'tinto',brancos:'branco'})[norm(s)]||norm(s),grapeKey=s=>norm(s)==='shiraz'||norm(s)==='syrah shiraz'?'syrah':norm(s);
  const dishes={pizzas:['Pizzas',['pizza']],'carnes-vermelhas':['Carnes vermelhas',['carne vermelha','carnes vermelhas','bovina','bovino','bife','churrasco','cordeiro','entrecot','file mignon']],queijos:['Queijos',['queijo']],orientais:['Cozinha oriental',['oriental','sushi','sashimi','japonesa','japones']],massas:['Massas',['massa','lasanha','lasagne','espaguete','nhoque','ravioli','fettuccine']],'frutos-do-mar':['Frutos do mar',['frutos do mar','camarao','camaroe','lagosta','ostra','marisco','lula']],'carnes-brancas':['Carnes brancas',['carne branca','carnes brancas','frango','aves','peru','suino','porco']],risotos:['Risotos',['risoto','risotto']],peixes:['Peixes',['peixe','salmao','bacalhau','atum','truta']],legumes:['Legumes',['legume','vegetais','vegetariano','vegetariana']],saladas:['Saladas',['salada']],sobremesas:['Sobremesas',['sobremesa','doce','chocolate','torta','fruta fresca']]};

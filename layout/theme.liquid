@@ -14,7 +14,8 @@
 
 
 
-<style>@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url('{{ 'poppins-300.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url('{{ 'poppins-400.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url('{{ 'poppins-600.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url('{{ 'poppins-700.woff' | asset_url }}') format('woff')}</style>
+<link rel="preload" href="{{ 'lexend-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'playfair-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
 {{ 'videira.css' | asset_url | stylesheet_tag }}
 {{ 'shopify-integration.css' | asset_url | stylesheet_tag }}
 {% if request.page_type == 'product' %}{{ 'videira-original-product.css' | asset_url | stylesheet_tag }}{% endif %}
@@ -23,6 +24,22 @@
 {{ 'videira-brand.css' | asset_url | stylesheet_tag }}
 {{ 'videira-campaigns.css' | asset_url | stylesheet_tag }}
 {{ 'videira-ux.css' | asset_url | stylesheet_tag }}
+<style>
+  @font-face {
+    font-family: Lexend;
+    src: url('{{ 'lexend-latin.woff2' | asset_url }}') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Playfair Display';
+    src: url('{{ 'playfair-latin.woff2' | asset_url }}') format('woff2');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+  }
+</style>
 {% if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'search' or request.page_type == 'cart' %}<script src="{{ 'videira-commerce.js' | asset_url }}" defer></script>{% endif %}
 <style>:root{--vm-wine:{{ settings.wine_color | default: '#651242' }};--vm-gold:{{ settings.gold_color | default: '#b59758' }};--nv-wine:{{ settings.wine_color | default: '#651242' }};--nv-gold:{{ settings.gold_color | default: '#b59758' }};--nv-paper:{{ settings.paper_color | default: '#fcfaf6' }}}</style>
 <script src="{{ 'videira.js' | asset_url }}" defer></script>

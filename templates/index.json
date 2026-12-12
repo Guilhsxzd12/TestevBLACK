@@ -650,7 +650,6 @@
     },
     "good_buys": {
       "type": "videira-home-good-buys",
-      "disabled": true,
       "settings": {
         "title": "Boas Compras",
         "anchor": "boas-compras",
@@ -735,9 +734,10 @@
   "order": [
     "banners",
     "categories",
+    "selection",
+    "good_buys",
     "benefits",
     "prices",
-    "selection",
     "case_banner",
     "wine_types",
     "sparkling",
@@ -745,7 +745,6 @@
     "countries",
     "producers",
     "reviews",
-    "good_buys",
     "newest",
     "origins_story",
     "brand_story"
