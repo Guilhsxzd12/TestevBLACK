@@ -12,6 +12,7 @@
    playback.addEventListener('click',()=>{userPaused=!userPaused;playback.setAttribute('aria-pressed',String(userPaused));start();});
    media.addEventListener('change',()=>{playback.hidden=media.matches;});
   }
+  slider.querySelectorAll('[data-banner-step]').forEach(button=>button.addEventListener('click',()=>{show(index+Number(button.dataset.bannerStep));start();}));
   dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.bannerDot));start();}));
   slider.querySelectorAll('img,a').forEach(el=>el.draggable=false);
   slider.addEventListener('pointerdown',event=>{if(!event.isPrimary||event.button>0)return;startX=event.clientX;startY=event.clientY;dragging=true;suppressClick=false;stop();});

@@ -30,10 +30,20 @@
             "button_label": "Escolher meu brinde",
             "note": "Confira os valores e as condições no checkout."
           }
+        },
+        "discover": {
+          "type": "banner",
+          "settings": {
+            "style": "welcome",
+            "title": "Seleção da Videira",
+            "headline": "Bons vinhos. Todos os dias.",
+            "button_label": "Explorar vinhos"
+          }
         }
       },
       "block_order": [
-        "festive"
+        "festive",
+        "discover"
       ],
       "settings": {
         "primary_banner": true,
@@ -42,7 +52,7 @@
         "anchor": "destaques",
         "autoplay": false,
         "interval": 6,
-        "desktop_height": 360,
+        "desktop_height": 540,
         "mobile_height": 280,
         "section_background": "",
         "section_text": "",
@@ -229,48 +239,48 @@
     "categories": {
       "type": "videira-home-categories",
       "blocks": {
-        "category0": {
+        "grapes": {
           "type": "category",
           "settings": {
-            "title": "PARA O JANTAR",
-            "link": "",
-            "style": "malbec"
+            "title": "UVAS",
+            "style": "grapes",
+            "link": ""
           }
         },
-        "category1": {
+        "producers": {
           "type": "category",
           "settings": {
-            "title": "PARA DESCOBRIR",
-            "link": "",
-            "style": "new"
+            "title": "BODEGAS",
+            "style": "producers",
+            "link": ""
           }
         },
-        "category3": {
+        "types": {
           "type": "category",
           "settings": {
-            "title": "VINHO E PIZZA",
-            "link": "",
-            "style": "pizza"
+            "title": "TIPOS",
+            "style": "types",
+            "link": ""
           }
         },
-        "category4": {
+        "kits": {
           "type": "category",
           "settings": {
-            "title": "PARA COMPARTILHAR",
-            "link": "/collections/all?view=descobrir&modo=montar-caixa",
-            "style": "kits"
+            "title": "KITS",
+            "style": "kits",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "category0",
-        "category1",
-        "category3",
-        "category4"
+        "grapes",
+        "producers",
+        "types",
+        "kits"
       ],
       "settings": {
-        "title": "Vinhos para diferentes ocasiões",
-        "label": "Seleções de vinho",
+        "title": "",
+        "label": "Explore o catálogo",
         "section_background": "",
         "section_text": "",
         "custom_spacing": false,
@@ -753,11 +763,11 @@
   },
   "order": [
     "banners",
+    "categories",
     "benefits",
     "prices",
     "selection",
     "case_banner",
-    "categories",
     "wine_types",
     "sparkling",
     "pairings",

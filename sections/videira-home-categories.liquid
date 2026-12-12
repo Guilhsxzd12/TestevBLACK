@@ -1,5 +1,48 @@
 {% render 'section-customization', section: section %}
-<span id="novidades"></span><section class="mi-categories vm-campaign-minis" style="--mini-count:{{ section.blocks.size }}" aria-label="{{ section.settings.label | escape }}"><div class="vm-section-heading">{% if section.settings.title != blank %}<h2>{{ section.settings.title | escape }}</h2>{% endif %}</div><div>{% for block in section.blocks %}{% assign file = 'videira-malbec-scene.webp' %}{% capture destination %}{{ routes.all_products_collection_url }}{% endcapture %}{% case block.settings.style %}{% when 'malbec' %}{% capture destination %}{{ routes.all_products_collection_url }}?view=descobrir&amp;uva=Malbec{% endcapture %}{% when 'new' %}{% assign file = 'videira-campanha-chegou-desktop.webp' %}{% capture destination %}{{ routes.all_products_collection_url }}?sort_by=created-descending{% endcapture %}{% when 'selection' %}{% assign file = 'videira-malbec-scene.webp' %}{% when 'pizza' %}{% assign file = 'food-pizzas.png' %}{% capture destination %}{{ routes.all_products_collection_url }}?view=descobrir&amp;harmonizacao=pizzas{% endcapture %}{% when 'kits' %}{% assign file = 'videira-campanha-caixa-desktop.webp' %}{% capture destination %}{{ routes.all_products_collection_url }}?view=descobrir&amp;modo=caixas{% endcapture %}{% when 'sharing' %}{% assign file = 'videira-caixa-occasions.webp' %}{% endcase %}<a{% if block.settings.style == 'malbec' %} class="vm-malbec-tile vm-mini--malbec"{% else %} class="vm-mini--{{ block.settings.style }}"{% endif %} href="{{ block.settings.link | default: destination | strip }}" {{ block.shopify_attributes }}>{% if block.settings.image %}{{ block.settings.image | image_url: width: 700 | image_tag: alt: block.settings.title, loading: 'lazy' }}{% else %}<img src="{{ file | asset_url }}" alt="{{ block.settings.title | escape }}" width="300" height="400" loading="lazy">{% endif %}<span>{{ block.settings.title | escape }}</span></a>{% endfor %}</div></section>
+<section class="mi-categories vm-campaign-minis vm-editorial-categories" aria-label="{{ section.settings.label | escape }}">
+  {% if section.settings.title != blank %}
+    <div class="vm-section-heading"><h2>{{ section.settings.title | escape }}</h2></div>
+  {% endif %}
+  <div>
+    {% for block in section.blocks %}
+      {% liquid
+        assign file = 'videira-malbec-scene.webp'
+        assign destination = routes.all_products_collection_url
+        case block.settings.style
+          when 'grapes'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&faceta=uva'
+          when 'producers'
+            assign file = 'videira-caixa-occasions.webp'
+            assign destination = routes.root_url | append: '#bodegas'
+          when 'types'
+            assign file = 'videira-campaign-arrivals-desktop.webp'
+            assign destination = routes.root_url | append: '#tipos-de-vinho'
+          when 'malbec'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&uva=Malbec'
+          when 'new'
+            assign file = 'videira-campanha-chegou-desktop.webp'
+            assign destination = routes.all_products_collection_url | append: '?sort_by=created-descending'
+          when 'pizza'
+            assign file = 'food-pizzas.png'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&harmonizacao=pizzas'
+          when 'kits'
+            assign file = 'videira-campanha-caixa-desktop.webp'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&modo=caixas'
+          when 'sharing'
+            assign file = 'videira-caixa-occasions.webp'
+        endcase
+      %}
+      <a class="vm-mini--{{ block.settings.style }}{% if block.settings.style == 'malbec' %} vm-malbec-tile{% endif %}" href="{{ block.settings.link | default: destination | escape }}" {{ block.shopify_attributes }}>
+        {% if block.settings.image %}
+          {{ block.settings.image | image_url: width: 750 | image_tag: alt: '', loading: 'lazy', widths: '180,360,540,750', sizes: '(max-width: 760px) 45vw, 250px' }}
+        {% else %}
+          <img src="{{ file | asset_url }}" alt="" width="300" height="400" loading="lazy">
+        {% endif %}
+        <span>{{ block.settings.title | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
 {% schema %}
 {
   "name": "Videira · Atalhos",
@@ -142,6 +185,18 @@
             {
               "value": "kits",
               "label": "Caixas e kits"
+            },
+            {
+              "value": "grapes",
+              "label": "Uvas"
+            },
+            {
+              "value": "producers",
+              "label": "Bodegas"
+            },
+            {
+              "value": "types",
+              "label": "Tipos"
             }
           ]
         }

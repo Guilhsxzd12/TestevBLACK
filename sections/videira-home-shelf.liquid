@@ -1,5 +1,5 @@
 {% render 'section-customization', section: section %}
-{% assign source = section.settings.collection | default: collections.all %}{% assign shelf_products = source.products %}{% if section.settings.newest_first %}{% assign shelf_products = shelf_products | sort: 'created_at' | reverse %}{% endif %}{% assign destination = section.settings.link | default: source.url | default: routes.all_products_collection_url %}{% render 'store-shelf', filter_type: section.settings.wine_filter, products: shelf_products, title: section.settings.title, subtitle: section.settings.subtitle, logo: section.settings.logo, anchor: section.settings.anchor, product_limit: section.settings.limit, button_label: section.settings.button_label, destination: destination %}
+{% assign source = section.settings.collection | default: collections.all %}{% assign shelf_products = source.products %}{% if section.settings.manual_products != blank %}{% assign shelf_products = section.settings.manual_products %}{% elsif section.settings.newest_first %}{% assign shelf_products = shelf_products | sort: 'created_at' | reverse %}{% endif %}{% assign destination = section.settings.link | default: source.url | default: routes.all_products_collection_url %}{% render 'store-shelf', filter_type: section.settings.wine_filter, products: shelf_products, title: section.settings.title, subtitle: section.settings.subtitle, logo: section.settings.logo, anchor: section.settings.anchor, product_limit: section.settings.limit, button_label: section.settings.button_label, destination: destination %}
 {% schema %}
 {
   "name": "Videira · Vitrine",
@@ -31,6 +31,13 @@
       "type": "collection",
       "id": "collection",
       "label": "Coleção"
+    },
+    {
+      "type": "product_list",
+      "id": "manual_products",
+      "label": "Produtos escolhidos manualmente",
+      "limit": 24,
+      "info": "Esta lista tem prioridade sobre a coleção."
     },
     {
       "type": "image_picker",
