@@ -302,7 +302,8 @@
         "padding_bottom": 32,
         "mobile_padding_top": 32,
         "mobile_padding_bottom": 32
-      }
+      },
+      "disabled": true
     },
     "wine_types": {
       "type": "videira-wine-types",
