@@ -1,152 +1,101 @@
 {% render 'section-customization', section: section %}
-<section id="{{ section.settings.anchor | default: 'monte-sua-caixa' | escape }}" class="mi-hero vm-campaigns vm-editorial-campaigns vm-videira-campaigns" style="--campaign-height:{{ section.settings.desktop_height | default: 360 }}px;--campaign-mobile-height:{{ section.settings.mobile_height | default: 280 }}px" {% if section.settings.primary_banner %}data-editorial-hero{% endif %} data-banner-slider data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}">
+<section
+  id="{{ section.settings.anchor | default: 'monte-sua-caixa' | escape }}"
+  class="mi-hero vm-photo-campaigns"
+  style="--campaign-height: {{ section.settings.desktop_height | default: 360 }}px; --campaign-mobile-height: {{ section.settings.mobile_height | default: 280 }}px"
+  {% if section.settings.primary_banner %}data-editorial-hero{% endif %}
+  data-banner-slider data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}"
+>
+  <div class="mi-hero-stage vm-photo-stage">
+    {% for block in section.blocks %}
+      {% liquid
+        assign style = block.settings.style | default: 'boxes'
+        assign heading = 'Monte sua caixa'
+        assign button_label = 'Montar minha caixa'
+        assign destination = routes.all_products_collection_url | append: '?view=descobrir&modo=montar-caixa'
+        assign fallback_product = all_products['puna-malbec']
+        case style
+          when 'welcome'
+            assign heading = 'Bons vinhos. Todos os dias.'
+            assign button_label = 'Explorar vinhos'
+            assign destination = routes.all_products_collection_url
+            assign fallback_product = all_products['origem-chardonnay']
+          when 'arrivals'
+            assign heading = 'Novidades no catálogo'
+            assign button_label = 'Ver novidades'
+            assign destination = routes.all_products_collection_url | append: '?sort_by=created-descending'
+            assign fallback_product = all_products['la-linda-malbec']
+          when 'festive'
+            assign heading = 'Vinhos para a sua mesa'
+            assign button_label = 'Conhecer a seleção'
+            assign destination = routes.all_products_collection_url
+            assign fallback_product = all_products['luigi-bosca-malbec-2025']
+        endcase
 
-<div class="mi-hero-stage vm-campaign-stage">
-{% for block in section.blocks %}
-{% liquid
- assign campaign_style = block.settings.style | default: 'boxes'
- assign campaign_class = 'vm-case-banner'
- assign campaign_eyebrow = 'SUA SELEÇÃO, DO SEU JEITO'
- assign campaign_headline = 'Monte sua caixa'
- assign campaign_text = ''
- assign campaign_cta = 'Montar minha caixa'
- assign bottle_1_asset = 'videira-campaign-becas-cabernet.webp'
- assign bottle_1_title = 'Becas Reserva Cabernet Sauvignon'
- assign bottle_1_width = 750
- assign bottle_2_asset = 'videira-campaign-becas-carmenere.webp'
- assign bottle_2_title = 'Becas Reserva Carménère'
- assign bottle_2_width = 750
- assign bottle_3_asset = 'videira-campaign-ponto-nero-rose.webp'
- assign bottle_3_title = 'Ponto Nero Celebration Moscatel Rosé'
- assign bottle_3_width = 286
- capture campaign_link
-  echo routes.all_products_collection_url
-  echo '?view=descobrir&modo=montar-caixa'
- endcapture
- if campaign_style == 'welcome'
-  assign campaign_class = 'vm-welcome-banner'
-  assign campaign_eyebrow = 'VIDEIRA VINHOTECA'
-  assign campaign_headline = 'Bons vinhos. Todos os dias.'
-  assign campaign_text = 'Descubra rótulos selecionados com preços que cabem no seu cotidiano.'
-  assign campaign_cta = 'EXPLORAR VINHOS'
-  assign campaign_link = routes.all_products_collection_url
- elsif campaign_style == 'arrivals'
-  assign campaign_class = 'vm-arrivals-banner'
-  assign campaign_eyebrow = 'DESCOBERTAS NA VIDEIRA'
-  assign campaign_headline = 'Acabou de chegar'
-  assign campaign_text = 'Novos rótulos. Novas histórias à mesa.'
-  assign campaign_cta = 'Conhecer novidades'
-  assign bottle_1_asset = 'videira-campaign-ponto-nero-rose.webp'
-  assign bottle_1_title = 'Ponto Nero Celebration Moscatel Rosé'
-  assign bottle_1_width = 286
-  assign bottle_2_asset = 'videira-campaign-ponto-nero-zero-rose.webp'
-  assign bottle_2_title = 'Espumante Ponto Nero Live Zero Rosé'
-  assign bottle_2_width = 294
-  capture campaign_link
-   echo routes.all_products_collection_url
-   echo '?sort_by=created-descending'
-  endcapture
- elsif campaign_style == 'festive'
-  assign campaign_class = 'vm-festive-banner'
-  assign campaign_eyebrow = 'FIM DE ANO COM A VIDEIRA'
-  assign campaign_headline = 'FIM DE ANO'
-  assign campaign_text = 'Espumantes e frisantes para os seus melhores brindes.'
-  assign campaign_cta = 'Escolher meu brinde'
-  assign bottle_1_asset = 'videira-campaign-ponto-nero-rose.webp'
-  assign bottle_1_title = 'Ponto Nero Celebration Moscatel Rosé'
-  assign bottle_1_width = 286
-  assign bottle_2_asset = 'videira-campaign-ponto-nero-zero-rose.webp'
-  assign bottle_2_title = 'Espumante Ponto Nero Live Zero Rosé'
-  assign bottle_2_width = 294
-  capture campaign_link
-   echo routes.all_products_collection_url
-   echo '?view=descobrir&tipo=Espumante&tipo=Frisante'
-  endcapture
- endif
- assign campaign_headline = block.settings.headline | default: campaign_headline
- assign campaign_eyebrow = block.settings.eyebrow | default: campaign_eyebrow
- assign campaign_text = block.settings.description | default: campaign_text
- assign campaign_cta = block.settings.button_label | default: campaign_cta
- assign campaign_link = block.settings.link | default: campaign_link | strip
- assign background_desktop = 'videira-campaign-' | append: campaign_style | append: '-desktop.webp'
- assign background_mobile = 'videira-campaign-' | append: campaign_style | append: '-mobile.webp'
- if campaign_style == 'welcome'
-  assign background_desktop = 'videira-campaign-arrivals-desktop.webp'
-  assign background_mobile = 'videira-campaign-arrivals-mobile.webp'
- endif
- assign bottle_loading = 'lazy'
- assign banner_priority = 'auto'
- if section.settings.primary_banner and forloop.first
-  assign bottle_loading = 'eager'
-  assign banner_priority = 'high'
- endif
- assign image_only = false
- if block.settings.image_only
-  if block.settings.image != blank or block.settings.mobile_image != blank
-   assign image_only = true
-  endif
- endif
- assign integrated_festive = false
- if campaign_style == 'festive' and block.settings.product_one == blank and block.settings.image == blank and block.settings.mobile_image == blank
-  assign integrated_festive = true
-  assign background_desktop = 'videira-campaign-festive-scene-desktop.webp'
-  assign background_mobile = 'videira-campaign-festive-scene-mobile.webp'
- endif
-%}
-<div data-banner-slide{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
-<a class="vm-campaign vm-campaign--{{ campaign_style }} {{ campaign_class }}{% if integrated_festive %} vm-campaign--integrated{% endif %}{% if block.settings.image or block.settings.mobile_image %} vm-campaign--custom{% endif %}{% if image_only %} vm-campaign--image-only{% endif %}" draggable="false" href="{{ campaign_link | escape }}"{% if integrated_festive %} style="--scene-desktop:url('{{ background_desktop | asset_url }}');--scene-mobile:url('{{ background_mobile | asset_url }}')" aria-label="{{ campaign_headline | escape }} — Ponto Nero Celebration Moscatel Rosé. Ver espumantes e frisantes"{% endif %}>
-<picture class="vm-campaign-backdrop" aria-hidden="true">
-{% if block.settings.image or block.settings.mobile_image %}
-<source media="(max-width:760px)" srcset="{% if block.settings.mobile_image %}{{ block.settings.mobile_image | image_url: width: 1000 }}{% else %}{{ block.settings.image | image_url: width: 1000 }}{% endif %}">
-{{ block.settings.image | default: block.settings.mobile_image | image_url: width: 1800 | image_tag: alt: '', loading: bottle_loading, fetchpriority: banner_priority, draggable: 'false' }}
-{% else %}
-<source media="(max-width:760px)" srcset="{{ background_mobile | asset_url }}">
-<img src="{{ background_desktop | asset_url }}" alt="" width="1800" height="600" loading="{{ bottle_loading }}" fetchpriority="{{ banner_priority }}" draggable="false">
-{% endif %}
-</picture>
-{% unless block.settings.image or block.settings.mobile_image %}
-{% unless integrated_festive %}
-<div class="vm-campaign-art">
-{% render 'campaign-bottle', bottle_product: block.settings.product_one, fallback_asset: bottle_1_asset, fallback_title: bottle_1_title, photo_width: bottle_1_width, position: 'one', loading: bottle_loading %}
-{% unless campaign_style == 'festive' %}
-{% if campaign_style != 'arrivals' or block.settings.product_two %}
-{% render 'campaign-bottle', bottle_product: block.settings.product_two, fallback_asset: bottle_2_asset, fallback_title: bottle_2_title, photo_width: bottle_2_width, position: 'two', loading: bottle_loading %}
-{% endif %}
-{% if campaign_style == 'boxes' or block.settings.product_three %}
-{% render 'campaign-bottle', bottle_product: block.settings.product_three, fallback_asset: bottle_3_asset, fallback_title: bottle_3_title, photo_width: bottle_3_width, position: 'three', loading: bottle_loading %}
-{% endif %}
-{% endunless %}
-</div>
-{% endunless %}
-{% endunless %}
-{% if image_only %}
-  {% if section.settings.primary_banner and forloop.first %}
-    <h1 class="vm-sr-only">{{ block.settings.title | default: campaign_headline | escape }}</h1>
-  {% else %}
-    <span class="vm-sr-only">{{ block.settings.title | default: campaign_headline | escape }}</span>
-  {% endif %}
-{% else %}
-<div class="vm-campaign-copy">
-{% if campaign_style == 'festive' %}
-{% if section.settings.primary_banner and forloop.first %}<h1>{{ campaign_headline | escape }}</h1>{% else %}<h2>{{ campaign_headline | escape }}</h2>{% endif %}
-<span class="vm-sr-only">{{ campaign_cta | escape }}</span>
-{% else %}
-<p class="vm-campaign-eyebrow">{{ campaign_eyebrow | escape }}</p>
-{% assign title_split = 2 %}{% if campaign_style == 'arrivals' or campaign_style == 'festive' %}{% assign title_split = 1 %}{% endif %}
-{% assign title_words = campaign_headline | split: ' ' %}
-{% if section.settings.primary_banner and forloop.first %}<h1>{% else %}<h2>{% endif %}<span>{{ title_words | slice: 0, title_split | join: ' ' | escape }}</span> <span>{{ title_words | slice: title_split, 30 | join: ' ' | escape }}</span>{% if section.settings.primary_banner and forloop.first %}</h1>{% else %}</h2>{% endif %}
-{% if campaign_style == 'boxes' and settings.box_discount_enabled %}
-{% if block.settings.offer != blank or block.settings.payment != blank %}<p class="vm-campaign-offer"><strong>{{ block.settings.offer | escape }}</strong><span>{{ block.settings.payment | escape }}</span></p>{% endif %}
-{% if block.settings.conditions != blank %}<p class="vm-campaign-description">{{ block.settings.conditions | escape }}</p>{% endif %}
-{% else %}
-{% if campaign_text != blank %}<p class="vm-campaign-description">{{ campaign_text | escape }}</p>{% endif %}
-{% endif %}
-<span class="vm-campaign-cta">{{ campaign_cta | escape }}{% render 'icon', name: 'arrow' %}</span>
-{% if campaign_style == 'boxes' %}<small>{{ block.settings.note | default: 'Confira as condições no checkout.' | escape }}</small>{% endif %}
-{% endif %}
-</div>{% endif %}</a></div>
-{% endfor %}
-</div>
+        assign heading = block.settings.headline | default: heading
+        assign button_label = block.settings.button_label | default: button_label
+        assign destination = block.settings.link | default: destination
+        assign custom_image = block.settings.image | default: block.settings.mobile_image
+        assign first_product = block.settings.product_one | default: fallback_product
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        assign heading_tag = 'h2'
+        if forloop.first and section.settings.primary_banner
+          assign heading_tag = 'h1'
+          assign loading = 'eager'
+          assign priority = 'high'
+        endif
+
+        assign image_only = false
+        if custom_image and block.settings.image_only
+          assign image_only = true
+        endif
+      %}
+      <div data-banner-slide{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
+        <a class="vm-photo-campaign vm-photo-campaign--{{ style }}{% if image_only %} vm-photo-campaign--image-only{% endif %}" href="{{ destination | escape }}">
+          {% if image_only %}
+            <{{ heading_tag }} class="vm-sr-only">{{ block.settings.title | default: heading | escape }}</{{ heading_tag }}>
+          {% else %}
+            <div class="vm-photo-copy">
+              {% if block.settings.eyebrow != blank %}<p class="vm-campaign-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <{{ heading_tag }}>{{ heading | escape }}</{{ heading_tag }}>
+              {% if style == 'boxes' and settings.box_discount_enabled %}
+                {% if block.settings.offer != blank or block.settings.payment != blank %}
+                  <p class="vm-campaign-offer"><strong>{{ block.settings.offer | escape }}</strong> {{ block.settings.payment | escape }}</p>
+                {% endif %}
+                {% if block.settings.conditions != blank %}<p>{{ block.settings.conditions | escape }}</p>{% endif %}
+              {% endif %}
+              {% if block.settings.description != blank %}<p>{{ block.settings.description | escape }}</p>{% endif %}
+              <span class="vm-photo-cta">{{ button_label | escape }} {% render 'icon', name: 'arrow' %}</span>
+              {% if style == 'boxes' and block.settings.note != blank %}<small>{{ block.settings.note | escape }}</small>{% endif %}
+            </div>
+          {% endif %}
+          {% if custom_image %}
+            <picture class="vm-photo-art" aria-hidden="true">
+              {% if block.settings.mobile_image %}
+                <source media="(max-width: 760px)" srcset="{{ block.settings.mobile_image | image_url: width: 960 }}">
+              {% endif %}
+              {{ custom_image | image_url: width: 2160 | image_tag: widths: '480,760,1080,1440,2160', sizes: '100vw', loading: loading, fetchpriority: priority, alt: '' }}
+            </picture>
+          {% elsif first_product.featured_image or block.settings.product_two.featured_image or block.settings.product_three.featured_image %}
+            <div class="vm-photo-art vm-photo-products">
+              {% assign products = 'first,second,third' | split: ',' %}
+              {% for position in products %}
+                {% case position %}
+                  {% when 'first' %}{% assign featured_product = first_product %}
+                  {% when 'second' %}{% assign featured_product = block.settings.product_two %}
+                  {% when 'third' %}{% assign featured_product = block.settings.product_three %}
+                {% endcase %}
+                {% if featured_product.featured_image %}
+                  {{ featured_product.featured_image | image_url: width: 640 | image_tag: widths: '180,280,400,640', sizes: '(max-width: 760px) 48vw, 360px', loading: loading, fetchpriority: priority, alt: featured_product.title }}
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </a>
+      </div>
+    {% endfor %}
+  </div>
 {% if section.blocks.size > 1 %}
 <button class="vm-hero-arrow vm-hero-arrow--prev" type="button" data-banner-step="-1" aria-label="Banner anterior">‹</button>
 <button class="vm-hero-arrow vm-hero-arrow--next" type="button" data-banner-step="1" aria-label="Próximo banner">›</button>
@@ -322,7 +271,7 @@
         {
           "type": "select",
           "id": "style",
-          "label": "Arte padrão",
+          "label": "Estilo do banner",
           "default": "boxes",
           "options": [
             {
@@ -359,7 +308,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Selecione produtos para substituir as garrafas da arte padrão. Prefira fotos com fundo transparente. Os textos e o destino continuam editáveis separadamente."
+          "content": "Escolha os vinhos para exibir as fotos do catálogo. As imagens de desktop e celular substituem a seleção de garrafas."
         },
         {
           "type": "product",

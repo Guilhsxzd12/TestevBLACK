@@ -106,3 +106,220 @@
  #videira-store .vm-videira-campaigns .vm-campaign--integrated .vm-campaign-copy h2{font-size:clamp(27px,6.9vw,38px)}
 }
 #videira-store .vm-videira-campaigns .vm-campaign--integrated .vm-campaign-backdrop img{object-fit:contain!important;object-position:center!important;position:absolute;left:50%;top:50%;width:auto;height:100%;max-width:none!important;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+
+/* Editorial banners built from the store's original product photos. */
+#videira-store .vm-photo-campaigns {
+  position: relative;
+  container-type: inline-size;
+}
+#videira-store .vm-photo-stage {
+  height: auto;
+  background: transparent;
+}
+#videira-store .vm-photo-campaign {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: var(--campaign-height);
+  color: #2c2026;
+  background: #f7f3ee;
+  text-decoration: none;
+}
+#videira-store .vm-photo-campaign--festive {
+  color: #fff;
+  background: #651242;
+}
+#videira-store .vm-photo-campaign--boxes {
+  background: #f1e8db;
+}
+#videira-store .vm-photo-copy {
+  align-self: center;
+  padding: 24px clamp(26px, 7vw, 120px) 34px;
+  overflow-wrap: anywhere;
+}
+#videira-store .vm-photo-copy :is(h1, h2) {
+  margin: 0 0 14px;
+  color: inherit !important;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.04;
+}
+#videira-store .vm-photo-copy p {
+  margin: 0 0 10px;
+  color: inherit;
+}
+#videira-store .vm-photo-copy .vm-campaign-eyebrow {
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+#videira-store .vm-photo-copy .vm-campaign-offer {
+  display: block;
+}
+#videira-store .vm-photo-copy .vm-campaign-offer strong {
+  font-size: 26px;
+  color: inherit;
+}
+#videira-store .vm-photo-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  color: #651242;
+  background: #fff;
+  border: 1px solid currentColor;
+  font-size: 13px;
+}
+#videira-store .vm-photo-cta svg {
+  width: 17px;
+  height: 17px;
+}
+#videira-store .vm-photo-copy small {
+  display: block;
+  margin-top: 10px;
+}
+#videira-store .vm-photo-art {
+  position: relative;
+  min-height: 100%;
+  background: #f5efe6;
+}
+#videira-store .vm-photo-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#videira-store .vm-photo-products {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.4vw, 20px);
+  padding: 24px;
+}
+#videira-store .vm-photo-products > img {
+  width: min(42%, 220px);
+  height: min(340px, calc(var(--campaign-height) - 48px));
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+#videira-store .vm-photo-products > img:nth-last-child(3),
+#videira-store .vm-photo-products > img:nth-last-child(3) ~ img {
+  width: min(29%, 180px);
+}
+#videira-store .vm-photo-campaign--image-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+#videira-store .vm-photo-campaign--image-only .vm-photo-art img {
+  position: absolute;
+  inset: 0;
+}
+#videira-store .vm-photo-campaigns .mi-banner-dots {
+  bottom: 12px;
+}
+@media (max-width: 760px) {
+  #videira-store .vm-photo-campaign {
+    min-height: var(--campaign-mobile-height);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  #videira-store .vm-photo-copy {
+    padding: 22px 8px 38px 18px;
+  }
+  #videira-store .vm-photo-copy :is(h1, h2) {
+    font-size: clamp(24px, 7vw, 34px);
+  }
+  #videira-store .vm-photo-copy p {
+    font-size: 13px;
+  }
+  #videira-store .vm-photo-products {
+    padding: 12px 8px;
+  }
+  #videira-store .vm-photo-products > img {
+    width: min(86%, 140px);
+    height: min(210px, calc(var(--campaign-mobile-height) - 30px));
+  }
+  #videira-store .vm-photo-products > img:not(:only-child) {
+    width: 44%;
+  }
+  #videira-store .vm-photo-products > img:nth-last-child(3),
+  #videira-store .vm-photo-products > img:nth-last-child(3) ~ img {
+    width: 29%;
+  }
+  #videira-store .vm-photo-campaign--image-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #videira-store .vm-photo-campaigns .vm-hero-arrow {
+    display: none;
+  }
+}
+
+#videira-store .vm-editorial-categories .vm-mini--catalog-photo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #f7f3ee;
+  padding: 16px 12px 0;
+  border: 1px solid #ece3da;
+}
+#videira-store .vm-editorial-categories .vm-mini--catalog-photo img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+#videira-store .vm-editorial-categories .vm-mini--catalog-photo::after {
+  content: none;
+}
+#videira-store .vm-editorial-categories .vm-mini--catalog-photo span {
+  position: static;
+  color: #651242;
+  padding: 12px 4px;
+  text-align: center;
+  font-family: 'Boston Angel', Georgia, serif !important;
+  font-size: clamp(14px, 1.4vw, 21px);
+}
+
+#videira-store .vm-photo-campaigns .mi-banner-dots {
+  inset: auto auto 5px 50%;
+  transform: translateX(-50%);
+  gap: 2px;
+}
+#videira-store .vm-photo-campaigns [data-banner-dot] {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+#videira-store .vm-photo-campaigns [data-banner-dot]::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid #651242;
+  border-radius: 50%;
+  background: #fff;
+}
+#videira-store .vm-photo-campaigns [data-banner-dot][aria-pressed='true']::after {
+  background: #651242;
+  border-color: #fff;
+}
+#videira-store .vm-photo-campaign:not(:has(.vm-photo-art)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#videira-store .vm-editorial-categories .vm-mini--catalog-photo img {
+  background: transparent;
+  object-position: center;
+}
+#videira-store .vm-photo-products > img:only-child {
+  width: min(74%, 320px);
+}
+@media (max-width: 760px) {
+  #videira-store .vm-photo-products > img:only-child {
+    width: min(94%, 160px);
+  }
+  #videira-store .vm-photo-campaign--boxes .vm-photo-products > img {
+    width: 48%;
+    transform: scale(1.28);
+  }
+}

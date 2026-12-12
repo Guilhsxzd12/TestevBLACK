@@ -7,14 +7,18 @@
     {% for block in section.blocks %}
       {% liquid
         assign file = 'videira-malbec-scene.webp'
+        assign tile_photo = nil
         assign destination = routes.all_products_collection_url
         case block.settings.style
           when 'grapes'
+            assign tile_photo = all_products['puna-malbec'].featured_image
             assign destination = routes.all_products_collection_url | append: '?view=descobrir&faceta=uva'
           when 'producers'
+            assign tile_photo = all_products['luigi-bosca-malbec-2025'].featured_image
             assign file = 'videira-caixa-occasions.webp'
             assign destination = routes.root_url | append: '#bodegas'
           when 'types'
+            assign tile_photo = all_products['origem-chardonnay'].featured_image
             assign file = 'videira-campaign-arrivals-desktop.webp'
             assign destination = routes.root_url | append: '#tipos-de-vinho'
           when 'malbec'
@@ -26,15 +30,20 @@
             assign file = 'food-pizzas.png'
             assign destination = routes.all_products_collection_url | append: '?view=descobrir&harmonizacao=pizzas'
           when 'kits'
+            assign tile_photo = all_products['origem-carmenere'].featured_image
             assign file = 'videira-campanha-caixa-desktop.webp'
             assign destination = routes.all_products_collection_url | append: '?view=descobrir&modo=caixas'
           when 'sharing'
             assign file = 'videira-caixa-occasions.webp'
         endcase
       %}
-      <a class="vm-mini--{{ block.settings.style }}{% if block.settings.style == 'malbec' %} vm-malbec-tile{% endif %}" href="{{ block.settings.link | default: destination | escape }}" {{ block.shopify_attributes }}>
+      <a class="vm-mini--{{ block.settings.style }}{% if tile_photo and block.settings.image == blank %} vm-mini--catalog-photo{% endif %}{% if block.settings.style == 'malbec' %} vm-malbec-tile{% endif %}" href="{{ block.settings.link | default: destination | escape }}" {{ block.shopify_attributes }}>
         {% if block.settings.image %}
           {{ block.settings.image | image_url: width: 750 | image_tag: alt: '', loading: 'lazy', widths: '180,360,540,750', sizes: '(max-width: 760px) 45vw, 250px' }}
+        {% elsif tile_photo %}
+          {{ tile_photo | image_url: width: 480 | image_tag: alt: '', loading: 'lazy', widths: '180,320,480', sizes: '(max-width: 760px) 45vw, 225px' }}
+        {% elsif block.settings.style == 'grapes' or block.settings.style == 'producers' or block.settings.style == 'types' or block.settings.style == 'kits' %}
+          {% render 'menu-icon', name: 'bottle' %}
         {% else %}
           <img src="{{ file | asset_url }}" alt="" width="300" height="400" loading="lazy">
         {% endif %}

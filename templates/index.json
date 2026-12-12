@@ -15,29 +15,41 @@
         "festive": {
           "type": "banner",
           "settings": {
-            "title": "Final de ano — Espumantes e frisantes para celebrar",
+            "title": "Seleção de fim de ano",
             "style": "festive",
-            "product_one": "",
+            "product_one": "luigi-bosca-malbec-2025",
             "product_two": "",
             "product_three": "",
-            "link": "https://www.videiravinhoteca.shop/collections/all?view=descobrir&tipo=espumante",
+            "link": "/collections/all?view=descobrir&tipo=Tinto",
             "eyebrow": "FIM DE ANO COM A VIDEIRA",
-            "headline": "FIM DE ANO",
-            "description": "Espumantes e frisantes para os seus melhores brindes.",
+            "headline": "Vinhos para a sua mesa",
+            "description": "Tintos para o jantar e para presentear.",
             "offer": "5% OFF",
             "payment": "pagando no Pix ou crédito à vista",
             "conditions": "Escolha 6 garrafas ou mais.",
-            "button_label": "Escolher meu brinde",
-            "note": "Confira os valores e as condições no checkout."
+            "button_label": "Explorar tintos",
+            "note": "Confira os valores e as condições no checkout.",
+            "image_only": false
           }
         },
         "discover": {
           "type": "banner",
           "settings": {
-            "style": "welcome",
             "title": "Seleção da Videira",
+            "style": "welcome",
+            "product_one": "origem-chardonnay",
+            "product_two": "",
+            "product_three": "",
+            "link": "",
+            "eyebrow": "",
             "headline": "Bons vinhos. Todos os dias.",
-            "button_label": "Explorar vinhos"
+            "description": "Conheça os vinhos da seleção Videira.",
+            "offer": "",
+            "payment": "",
+            "conditions": "",
+            "button_label": "Explorar vinhos",
+            "note": "Confira os valores e as condições no checkout.",
+            "image_only": false
           }
         }
       },
@@ -52,8 +64,62 @@
         "anchor": "destaques",
         "autoplay": false,
         "interval": 6,
-        "desktop_height": 540,
-        "mobile_height": 280,
+        "desktop_height": 480,
+        "mobile_height": 330,
+        "section_background": "",
+        "section_text": "",
+        "custom_spacing": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "categories": {
+      "type": "videira-home-categories",
+      "blocks": {
+        "grapes": {
+          "type": "category",
+          "settings": {
+            "title": "UVAS",
+            "link": "",
+            "style": "grapes"
+          }
+        },
+        "producers": {
+          "type": "category",
+          "settings": {
+            "title": "BODEGAS",
+            "link": "",
+            "style": "producers"
+          }
+        },
+        "types": {
+          "type": "category",
+          "settings": {
+            "title": "TIPOS",
+            "link": "",
+            "style": "types"
+          }
+        },
+        "kits": {
+          "type": "category",
+          "settings": {
+            "title": "KITS",
+            "link": "",
+            "style": "kits"
+          }
+        }
+      },
+      "block_order": [
+        "grapes",
+        "producers",
+        "types",
+        "kits"
+      ],
+      "settings": {
+        "title": "",
+        "label": "Explore o catálogo",
         "section_background": "",
         "section_text": "",
         "custom_spacing": false,
@@ -179,6 +245,7 @@
         "wine_filter": "",
         "anchor": "selecao",
         "collection": "",
+        "manual_products": [],
         "limit": 12,
         "newest_first": false,
         "button_label": "VER TODOS OS VINHOS",
@@ -200,8 +267,8 @@
           "settings": {
             "title": "Monte sua caixa — 5% OFF a partir de 6 garrafas",
             "style": "boxes",
-            "product_one": "",
-            "product_two": "",
+            "product_one": "puna-malbec",
+            "product_two": "origem-carmenere",
             "product_three": "",
             "link": "",
             "eyebrow": "SUA SELEÇÃO, DO SEU JEITO",
@@ -211,7 +278,8 @@
             "payment": "pagando no Pix ou crédito à vista",
             "conditions": "Escolha 6 garrafas ou mais.",
             "button_label": "Montar minha caixa",
-            "note": "Confira as condições no checkout."
+            "note": "Confira as condições no checkout.",
+            "image_only": false
           }
         }
       },
@@ -226,61 +294,7 @@
         "autoplay": false,
         "interval": 6,
         "desktop_height": 320,
-        "mobile_height": 280,
-        "section_background": "",
-        "section_text": "",
-        "custom_spacing": false,
-        "padding_top": 32,
-        "padding_bottom": 32,
-        "mobile_padding_top": 32,
-        "mobile_padding_bottom": 32
-      }
-    },
-    "categories": {
-      "type": "videira-home-categories",
-      "blocks": {
-        "grapes": {
-          "type": "category",
-          "settings": {
-            "title": "UVAS",
-            "style": "grapes",
-            "link": ""
-          }
-        },
-        "producers": {
-          "type": "category",
-          "settings": {
-            "title": "BODEGAS",
-            "style": "producers",
-            "link": ""
-          }
-        },
-        "types": {
-          "type": "category",
-          "settings": {
-            "title": "TIPOS",
-            "style": "types",
-            "link": ""
-          }
-        },
-        "kits": {
-          "type": "category",
-          "settings": {
-            "title": "KITS",
-            "style": "kits",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "grapes",
-        "producers",
-        "types",
-        "kits"
-      ],
-      "settings": {
-        "title": "",
-        "label": "Explore o catálogo",
+        "mobile_height": 330,
         "section_background": "",
         "section_text": "",
         "custom_spacing": false,
@@ -361,6 +375,7 @@
         "wine_filter": "Espumante",
         "anchor": "espumantes",
         "collection": "",
+        "manual_products": [],
         "limit": 8,
         "newest_first": false,
         "button_label": "EXPLORAR ESPUMANTES",
@@ -558,22 +573,6 @@
     "producers": {
       "type": "videira-home-producers",
       "blocks": {
-        "producer0": {
-          "type": "producer",
-          "settings": {
-            "title": "Becas",
-            "logo": "shopify://shop_images/becas-logo.jpg",
-            "link": ""
-          }
-        },
-        "producer1": {
-          "type": "producer",
-          "settings": {
-            "title": "Casa Valduga",
-            "logo": "shopify://shop_images/images.jpg",
-            "link": ""
-          }
-        },
         "producer_XmyFHx": {
           "type": "producer",
           "settings": {
@@ -598,35 +597,11 @@
             "link": ""
           }
         },
-        "producer4": {
-          "type": "producer",
-          "settings": {
-            "title": "Mosquita Muerta",
-            "logo": "shopify://shop_images/Logo_MMW_839482b7-a7f9-419b-ba93-8cb7d666cd13.webp",
-            "link": ""
-          }
-        },
-        "producer5": {
-          "type": "producer",
-          "settings": {
-            "title": "Ponto Nero",
-            "logo": "shopify://shop_images/pontonero.png",
-            "link": ""
-          }
-        },
         "producer6": {
           "type": "producer",
           "settings": {
             "title": "Puna",
             "logo": "shopify://shop_images/Logo.png",
-            "link": ""
-          }
-        },
-        "producer7": {
-          "type": "producer",
-          "settings": {
-            "title": "Susana Balbo",
-            "logo": "shopify://shop_images/susana-balbo.jpg",
             "link": ""
           }
         },
@@ -640,15 +615,10 @@
         }
       },
       "block_order": [
-        "producer0",
-        "producer1",
         "producer_XmyFHx",
         "producer2",
         "producer3",
-        "producer4",
-        "producer5",
         "producer6",
-        "producer7",
         "producer8"
       ],
       "settings": {
@@ -705,6 +675,7 @@
         "wine_filter": "",
         "anchor": "novidades",
         "collection": "",
+        "manual_products": [],
         "limit": 12,
         "newest_first": true,
         "button_label": "VER TODOS OS VINHOS",
