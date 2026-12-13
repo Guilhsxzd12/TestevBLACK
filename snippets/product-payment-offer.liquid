@@ -1,0 +1,20 @@
+{% doc %}
+Displays the payment offer for one unit. The checkout applies the payment conditions.
+@param {number} amount - Price in the customer's currency minor units.
+{% enddoc %}
+{%- assign currency = cart.currency.iso_code | default: shop.currency | default: 'BRL' -%}
+{%- if amount > 0 and currency == 'BRL' -%}
+  {%- assign minimum = settings.installment_minimum | default: 70 | at_least: 1 | times: 100 -%}
+  {%- assign installments = amount | divided_by: minimum | floor | at_most: 3 -%}
+  {%- if installments >= 2 -%}
+    {%- assign installment_amount = amount | times: 1.0 | divided_by: installments | ceil -%}
+    <p class="ux-payment-terms"><strong>{{ installments }}x de {{ installment_amount | money }}</strong> sem juros</p>
+  {%- else -%}
+    {%- assign percent = settings.card_pix_percent | default: 5 -%}
+    {%- if percent > 0 -%}
+      {%- assign multiplier = 100 | minus: percent -%}
+      {%- assign pix_amount = amount | times: multiplier | times: 0.01 | round -%}
+      <p class="vm-pix-price"><b>{{ pix_amount | money }}</b><span>no Pix</span><em>{{ percent }}% de desconto</em></p>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

@@ -10,9 +10,9 @@
     {% for block in section.blocks %}
       {% liquid
         assign style = block.settings.style | default: 'boxes'
-        assign heading = 'Monte sua caixa'
-        assign button_label = 'Montar minha caixa'
-        assign destination = routes.all_products_collection_url | append: '?view=descobrir&modo=montar-caixa'
+        assign heading = 'Conheça a loja'
+        assign button_label = 'Ver vinhos'
+        assign destination = '/loja'
         assign fallback_product = all_products['puna-malbec']
         case style
           when 'welcome'
@@ -59,12 +59,6 @@
             <div class="vm-photo-copy">
               {% if block.settings.eyebrow != blank %}<p class="vm-campaign-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <{{ heading_tag }}>{{ heading | escape }}</{{ heading_tag }}>
-              {% if style == 'boxes' and settings.box_discount_enabled %}
-                {% if block.settings.offer != blank or block.settings.payment != blank %}
-                  <p class="vm-campaign-offer"><strong>{{ block.settings.offer | escape }}</strong> {{ block.settings.payment | escape }}</p>
-                {% endif %}
-                {% if block.settings.conditions != blank %}<p>{{ block.settings.conditions | escape }}</p>{% endif %}
-              {% endif %}
               {% if block.settings.description != blank %}<p>{{ block.settings.description | escape }}</p>{% endif %}
               <span class="vm-photo-cta">{{ button_label | escape }} {% render 'icon', name: 'arrow' %}</span>
               {% if style == 'boxes' and block.settings.note != blank %}<small>{{ block.settings.note | escape }}</small>{% endif %}
@@ -97,11 +91,11 @@
     {% endfor %}
   </div>
 {% if section.blocks.size > 1 %}
-<button class="vm-hero-arrow vm-hero-arrow--prev" type="button" data-banner-step="-1" aria-label="Banner anterior">‹</button>
-<button class="vm-hero-arrow vm-hero-arrow--next" type="button" data-banner-step="1" aria-label="Próximo banner">›</button>
+<button class="vm-hero-arrow vm-hero-arrow--prev" type="button" data-banner-step="-1" aria-label="Banner anterior">{% render 'menu-icon', name: 'chevron' %}</button>
+<button class="vm-hero-arrow vm-hero-arrow--next" type="button" data-banner-step="1" aria-label="Próximo banner">{% render 'menu-icon', name: 'chevron' %}</button>
 <div class="mi-banner-dots">{% for block in section.blocks %}<button type="button" data-banner-dot="{{ forloop.index0 }}" aria-label="Mostrar banner {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}{% if section.settings.autoplay %}<button type="button" class="vm-banner-playback" data-banner-playback aria-pressed="false" hidden>Pausar banners</button>{% endif %}</div>{% endif %}
 </section>
-{% if section.settings.show_case_progress %}{% render 'case-progress' %}{% endif %}
+
 {% schema %}
 {
   "name": "Videira · Banners",
@@ -280,7 +274,7 @@
             },
             {
               "value": "boxes",
-              "label": "Monte sua caixa"
+              "label": "Chamada da loja"
             },
             {
               "value": "arrivals",

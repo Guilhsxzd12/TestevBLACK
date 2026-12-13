@@ -15,47 +15,28 @@
         "festive": {
           "type": "banner",
           "settings": {
-            "title": "Seleção de fim de ano",
+            "title": "",
             "style": "festive",
-            "product_one": "luigi-bosca-malbec-2025",
+            "image": "shopify://shop_images/Inserir_um_titulo_1920_x_480_px.png",
+            "mobile_image": "shopify://shop_images/Inserir_um_titulo_c277d5be-6282-4e89-9b01-3c9558d00f32.png",
+            "product_one": "",
             "product_two": "",
             "product_three": "",
-            "link": "/collections/all?view=descobrir&tipo=Tinto",
-            "eyebrow": "FIM DE ANO COM A VIDEIRA",
-            "headline": "Vinhos para a sua mesa",
-            "description": "Tintos para o jantar e para presentear.",
+            "link": "https://www.videiravinhoteca.shop/collections/all?view=descobrir",
+            "eyebrow": "",
+            "headline": "",
+            "description": "Espumantes e frisantes para os seus melhores brindes.",
             "offer": "5% OFF",
             "payment": "pagando no Pix ou crédito à vista",
             "conditions": "Escolha 6 garrafas ou mais.",
-            "button_label": "Explorar tintos",
+            "button_label": "Escolher meu brinde",
             "note": "Confira os valores e as condições no checkout.",
-            "image_only": false
-          }
-        },
-        "discover": {
-          "type": "banner",
-          "settings": {
-            "title": "Seleção da Videira",
-            "style": "welcome",
-            "product_one": "origem-chardonnay",
-            "product_two": "",
-            "product_three": "",
-            "link": "",
-            "eyebrow": "",
-            "headline": "Bons vinhos. Todos os dias.",
-            "description": "Conheça os vinhos da seleção Videira.",
-            "offer": "",
-            "payment": "",
-            "conditions": "",
-            "button_label": "Explorar vinhos",
-            "note": "Confira os valores e as condições no checkout.",
-            "image_only": false
+            "image_only": true
           }
         }
       },
       "block_order": [
-        "festive",
-        "discover"
+        "festive"
       ],
       "settings": {
         "primary_banner": true,
@@ -64,62 +45,8 @@
         "anchor": "destaques",
         "autoplay": false,
         "interval": 6,
-        "desktop_height": 480,
-        "mobile_height": 330,
-        "section_background": "",
-        "section_text": "",
-        "custom_spacing": false,
-        "padding_top": 32,
-        "padding_bottom": 32,
-        "mobile_padding_top": 32,
-        "mobile_padding_bottom": 32
-      }
-    },
-    "categories": {
-      "type": "videira-home-categories",
-      "blocks": {
-        "grapes": {
-          "type": "category",
-          "settings": {
-            "title": "UVAS",
-            "link": "",
-            "style": "grapes"
-          }
-        },
-        "producers": {
-          "type": "category",
-          "settings": {
-            "title": "BODEGAS",
-            "link": "",
-            "style": "producers"
-          }
-        },
-        "types": {
-          "type": "category",
-          "settings": {
-            "title": "TIPOS",
-            "link": "",
-            "style": "types"
-          }
-        },
-        "kits": {
-          "type": "category",
-          "settings": {
-            "title": "KITS",
-            "link": "",
-            "style": "kits"
-          }
-        }
-      },
-      "block_order": [
-        "grapes",
-        "producers",
-        "types",
-        "kits"
-      ],
-      "settings": {
-        "title": "",
-        "label": "Explore o catálogo",
+        "desktop_height": 540,
+        "mobile_height": 280,
         "section_background": "",
         "section_text": "",
         "custom_spacing": false,
@@ -167,6 +94,7 @@
         "2",
         "3"
       ],
+      "disabled": true,
       "settings": {
         "title": "Benefícios da Videira",
         "section_background": "",
@@ -224,6 +152,7 @@
         "2",
         "3"
       ],
+      "disabled": true,
       "settings": {
         "title": "Vinhos para o seu dia a dia",
         "text": "Escolha a faixa de preço e encontre seu próximo vinho.",
@@ -259,42 +188,19 @@
         "mobile_padding_bottom": 32
       }
     },
-    "case_banner": {
-      "type": "videira-home-hero",
-      "blocks": {
-        "case": {
-          "type": "banner",
-          "settings": {
-            "title": "Monte sua caixa — 5% OFF a partir de 6 garrafas",
-            "style": "boxes",
-            "product_one": "puna-malbec",
-            "product_two": "origem-carmenere",
-            "product_three": "",
-            "link": "",
-            "eyebrow": "SUA SELEÇÃO, DO SEU JEITO",
-            "headline": "Monte sua caixa",
-            "description": "",
-            "offer": "5% OFF",
-            "payment": "pagando no Pix ou crédito à vista",
-            "conditions": "Escolha 6 garrafas ou mais.",
-            "button_label": "Montar minha caixa",
-            "note": "Confira as condições no checkout.",
-            "image_only": false
-          }
-        }
-      },
-      "block_order": [
-        "case"
-      ],
+    "videira_home_shelf_gdx3Bd": {
+      "type": "videira-home-shelf",
       "settings": {
-        "primary_banner": false,
-        "show_case_progress": true,
-        "page_heading": "Videira Vinhoteca — a sua seleção de vinhos",
-        "anchor": "monte-sua-caixa",
-        "autoplay": false,
-        "interval": 6,
-        "desktop_height": 320,
-        "mobile_height": 330,
+        "title": "Cabernet Sauvignon",
+        "subtitle": "Vinhos para descobrir e compartilhar",
+        "wine_filter": "Cabernet Sauvignon",
+        "anchor": "cabernet-sauvignon",
+        "collection": "",
+        "manual_products": [],
+        "limit": 12,
+        "newest_first": false,
+        "button_label": "VER TODOS OS VINHOS",
+        "link": "",
         "section_background": "",
         "section_text": "",
         "custom_spacing": false,
@@ -302,8 +208,29 @@
         "padding_bottom": 32,
         "mobile_padding_top": 32,
         "mobile_padding_bottom": 32
-      },
-      "disabled": true
+      }
+    },
+    "videira_home_shelf_9f4LPw": {
+      "type": "videira-home-shelf",
+      "settings": {
+        "title": "Malbecs",
+        "subtitle": "Vinhos para descobrir e compartilhar",
+        "wine_filter": "Malbec",
+        "anchor": "malbecs",
+        "collection": "",
+        "manual_products": [],
+        "limit": 12,
+        "newest_first": false,
+        "button_label": "VER TODOS OS VINHOS",
+        "link": "",
+        "section_background": "",
+        "section_text": "",
+        "custom_spacing": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
     },
     "wine_types": {
       "type": "videira-wine-types",
@@ -559,8 +486,9 @@
         "country1",
         "country2"
       ],
+      "disabled": true,
       "settings": {
-        "title": "Países e regiões",
+        "title": "Países",
         "anchor": "paises",
         "section_background": "",
         "section_text": "",
@@ -623,7 +551,7 @@
         "producer8"
       ],
       "settings": {
-        "title": "Produtores",
+        "title": "Bodegas",
         "anchor": "bodegas",
         "logo_height": 56,
         "show_names": true,
@@ -636,21 +564,9 @@
         "mobile_padding_bottom": 32
       }
     },
-    "reviews": {
-      "type": "videira-reviews",
-      "settings": {
-        "title": "Quem compra, conta",
-        "section_background": "",
-        "section_text": "",
-        "custom_spacing": false,
-        "padding_top": 32,
-        "padding_bottom": 32,
-        "mobile_padding_top": 32,
-        "mobile_padding_bottom": 32
-      }
-    },
     "good_buys": {
       "type": "videira-home-good-buys",
+      "disabled": true,
       "settings": {
         "title": "Boas Compras",
         "anchor": "boas-compras",
@@ -678,6 +594,28 @@
         "manual_products": [],
         "limit": 12,
         "newest_first": true,
+        "button_label": "VER TODOS OS VINHOS",
+        "link": "",
+        "section_background": "",
+        "section_text": "",
+        "custom_spacing": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "videira_home_shelf_akB7qU": {
+      "type": "videira-home-shelf",
+      "settings": {
+        "title": "Vinhos Brancos",
+        "subtitle": "Vinhos para descobrir e compartilhar",
+        "wine_filter": "Branco",
+        "anchor": "vinhos-brancos",
+        "collection": "",
+        "manual_products": [],
+        "limit": 12,
+        "newest_first": false,
         "button_label": "VER TODOS OS VINHOS",
         "link": "",
         "section_background": "",
@@ -734,19 +672,19 @@
   },
   "order": [
     "banners",
-    "categories",
-    "selection",
-    "good_buys",
     "benefits",
     "prices",
-    "case_banner",
+    "selection",
+    "videira_home_shelf_gdx3Bd",
+    "videira_home_shelf_9f4LPw",
     "wine_types",
     "sparkling",
     "pairings",
     "countries",
     "producers",
-    "reviews",
+    "good_buys",
     "newest",
+    "videira_home_shelf_akB7qU",
     "origins_story",
     "brand_story"
   ]

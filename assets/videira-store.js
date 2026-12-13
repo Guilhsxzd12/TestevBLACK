@@ -40,7 +40,7 @@
 (() => {
  const setup=(scope=document)=>scope.querySelectorAll('[data-store-announcements]').forEach(bar=>{
   if(bar.dataset.ready)return;bar.dataset.ready='true';const messages=[...bar.querySelectorAll('[data-store-message]')];if(messages.length<2)return;let index=0,timer;
-  const stop=()=>clearInterval(timer),start=()=>{stop();if(document.hidden)return;timer=setInterval(()=>{if(!bar.isConnected){stop();return;}messages[index].hidden=true;index=(index+1)%messages.length;messages[index].hidden=false;},4500);};
+  const stop=()=>clearInterval(timer),start=()=>{stop();if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{if(!bar.isConnected){stop();return;}messages[index].hidden=true;index=(index+1)%messages.length;messages[index].hidden=false;},5000);};
   bar.addEventListener('mouseenter',stop);bar.addEventListener('mouseleave',start);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start();
  });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setup());else setup();document.addEventListener('shopify:section:load',e=>setup(e.target));

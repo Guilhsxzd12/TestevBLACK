@@ -99,6 +99,30 @@
     "name": "Videira — Compras",
     "settings": [
       {
+        "type": "range",
+        "id": "wine_card_radius",
+        "label": "Arredondamento dos cards",
+        "min": 0, "max": 20, "step": 1, "unit": "px", "default": 5
+      },
+      {
+        "type": "range",
+        "id": "wine_card_photo_height",
+        "label": "Altura da foto do card",
+        "min": 160, "max": 320, "step": 10, "unit": "px", "default": 220
+      },
+      {
+        "type": "number",
+        "id": "installment_minimum",
+        "label": "Parcela mínima em reais",
+        "default": 70
+      },
+      {
+        "type": "range",
+        "id": "card_pix_percent",
+        "label": "Desconto Pix quando não parcela",
+        "min": 0, "max": 20, "step": 1, "unit": "%", "default": 5
+      },
+      {
         "type": "textarea",
         "id": "payment_terms_text",
         "label": "Condições reais de pagamento",
@@ -114,8 +138,7 @@
       {
         "type": "url",
         "id": "instagram_url",
-        "label": "Instagram oficial",
-        "default": "https://www.instagram.com/videiravinhotecabr/"
+        "label": "Instagram oficial"
       },
       {
         "type": "url",

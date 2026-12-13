@@ -1,5 +1,13 @@
 {% render 'section-customization', section: section %}
-{% assign source = section.settings.collection | default: collections.all %}{% assign shelf_products = source.products %}{% if section.settings.manual_products != blank %}{% assign shelf_products = section.settings.manual_products %}{% elsif section.settings.newest_first %}{% assign shelf_products = shelf_products | sort: 'created_at' | reverse %}{% endif %}{% assign destination = section.settings.link | default: source.url | default: routes.all_products_collection_url %}{% render 'store-shelf', filter_type: section.settings.wine_filter, products: shelf_products, title: section.settings.title, subtitle: section.settings.subtitle, logo: section.settings.logo, anchor: section.settings.anchor, product_limit: section.settings.limit, button_label: section.settings.button_label, destination: destination %}
+{% assign source = section.settings.collection | default: collections.all %}{% assign shelf_products = source.products %}{% if section.settings.manual_products != blank %}{% assign shelf_products = section.settings.manual_products %}{% elsif section.settings.newest_first %}{% assign shelf_products = shelf_products | sort: 'created_at' | reverse %}{% endif %}{% assign destination = section.settings.link %}
+{% if destination == blank %}
+  {% assign destination = source.url | default: routes.all_products_collection_url %}
+  {% if section.settings.wine_filter != blank %}
+    {% capture facet %}{% render 'shelf-facet', value: section.settings.wine_filter, mode: 'field' %}{% endcapture %}
+    {% capture filter_label %}{% render 'shelf-facet', value: section.settings.wine_filter %}{% endcapture %}
+    {% capture destination %}{{ source.url | default: routes.all_products_collection_url }}?view=descobrir&amp;{{ facet }}={{ filter_label | url_encode }}{% endcapture %}
+  {% endif %}
+{% endif %}{% render 'store-shelf', filter_type: section.settings.wine_filter, products: shelf_products, title: section.settings.title, subtitle: section.settings.subtitle, logo: section.settings.logo, anchor: section.settings.anchor, product_limit: section.settings.limit, button_label: section.settings.button_label, destination: destination %}
 {% schema %}
 {
   "name": "Videira · Vitrine",
@@ -19,8 +27,8 @@
     {
       "type": "text",
       "id": "wine_filter",
-      "label": "Filtrar por tipo de vinho",
-      "info": "Exemplo: Espumante. Deixe vazio para usar toda a coleção."
+      "label": "Filtrar por tipo ou uva",
+      "info": "Exemplos: Espumante ou Malbec. Deixe vazio para usar toda a coleção."
     },
     {
       "type": "text",

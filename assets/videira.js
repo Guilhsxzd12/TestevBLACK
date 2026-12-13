@@ -148,6 +148,7 @@
         const variant = variants.find(item => String(item.id) === select.value);
         if (!variant) return;
         document.querySelectorAll('[data-product-price],[data-mobile-price]').forEach(el=>el.textContent=variant.price);
+        document.querySelectorAll('[data-product-payment]').forEach(el=>{el.innerHTML=variant.payment||'';});
         const compare = document.querySelector('[data-product-compare]'); compare.textContent = variant.compare; compare.hidden = !variant.on_sale;
         select.form.dataset.stockAvailable = String(variant.available);
         document.querySelectorAll('[data-product-submit],[data-buy-now]').forEach(el=>el.disabled=!variant.available);
