@@ -711,3 +711,137 @@
 }
 #videira-store .vm-row-wrap { position: relative; }
 #videira-store .vm-row-wrap :is([data-row-prev], [data-row-next]) { top: 50%; }
+
+/* Give commercial values, technical labels and descriptions distinct reading levels. */
+#videira-store :is(.sf-wine-price, .pd-price, .vm-cart-line-prices, .vm-cart-grand-total) > strong {
+  color: #651242;
+  font-weight: 600 !important;
+}
+#videira-store .vm-card-title h3,
+#videira-store .sf-cart-line-info > a strong {
+  color: #282024;
+  font-weight: 600 !important;
+}
+#videira-store .sf-cart-line-info > a strong {
+  font-size: 16px;
+  line-height: 1.35;
+}
+#videira-store .vm-cart-producer {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+#videira-store .vm-cart-producer span {
+  color: #6a5762;
+  font-size: 12px;
+}
+#videira-store .vm-cart-producer strong {
+  color: #3b2931;
+  font-weight: 500 !important;
+}
+#videira-store.template-product .pd-technical-panel > summary {
+  min-height: 48px;
+  padding-block: 10px !important;
+}
+#videira-store.template-product .pd-technical-panel > summary h2 {
+  font-family: 'Boston Angel', Georgia, serif !important;
+  font-size: clamp(20px, 2vw, 25px) !important;
+  color: #651242 !important;
+}
+#videira-store.template-product .pd-technical-list {
+  gap: 8px 18px;
+  padding: 8px 0 14px;
+}
+#videira-store.template-product .pd-technical-row h3 {
+  margin: 0 0 2px;
+  color: #35262d;
+  font-weight: 600 !important;
+}
+#videira-store.template-product .pd-technical-row p {
+  color: #6a5762;
+  font-size: 13px !important;
+}
+#videira-store.template-product .pd-technical-row:has(.pd-tech-icon) {
+  align-items: flex-start;
+}
+#videira-store .vm-catalog-filter-panel > summary {
+  font-weight: 600 !important;
+}
+#videira-store .vm-catalog-filter-panel .vm-facet-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-top: 0;
+}
+#videira-store .vm-facet-groups details {
+  min-width: 0;
+  border-bottom: 1px solid #eee7eb;
+}
+#videira-store .vm-facet-groups details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 7px 0;
+  color: #35262d;
+  font-size: 13px;
+  font-weight: 500 !important;
+  list-style: none;
+}
+#videira-store .vm-facet-groups details > summary::-webkit-details-marker {
+  display: none;
+}
+#videira-store .vm-facet-groups details > summary::after {
+  content: '+';
+  color: #651242;
+  font-size: 17px;
+}
+#videira-store .vm-facet-groups details[open] > summary::after { content: '−'; }
+#videira-store .vm-facet-groups details > div {
+  max-height: min(190px, 30vh);
+  overflow-y: auto;
+}
+#videira-store .vm-catalog-filter-panel .vm-facet-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+#videira-store .vm-catalog-filter-panel .vm-facet-prices > label {
+  min-width: 0;
+  font-size: 12px;
+}
+#videira-store .vm-catalog-filter-panel .vm-only-available {
+  grid-column: 1 / -1;
+}
+@media (max-width: 1023px) {
+  #videira-store .vm-discovery .vm-catalog-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-block: 14px 12px;
+  }
+  #videira-store .vm-discovery .vm-catalog-toolbar > * {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+  #videira-store .vm-discovery .vm-catalog-sort {
+    order: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    font-weight: 500 !important;
+    font-size: 12px;
+  }
+  #videira-store .vm-discovery .vm-catalog-sort select {
+    flex: 1;
+    max-width: 220px;
+  }
+  #videira-store .vm-discovery .vm-catalog-filter-panel {
+    order: 1;
+  }
+}
