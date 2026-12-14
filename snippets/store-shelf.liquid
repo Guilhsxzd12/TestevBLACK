@@ -18,7 +18,7 @@
       {% assign values = values | replace: ';', ',' | split: ',' %}
       {% for value in values %}
         {% capture label %}{% render 'shelf-facet', value: value %}{% endcapture %}
-        {% assign tokenized = label | downcase | handleize | prepend: '-' | append: '-' %}
+        {% assign tokenized = label | strip | downcase | handleize | prepend: '-' | append: '-' %}
         {% if tokenized contains token %}
           {% assign show_product = true %}
           {% break %}
