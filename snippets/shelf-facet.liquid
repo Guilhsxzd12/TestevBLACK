@@ -1,8 +1,8 @@
-{% doc %}
+{%- doc -%}
 Normalizes shelf filters and returns the value shared by the shelf and the catalog.
 @param {string} value - Wine type or grape name.
 @param {string} [mode] - Set to field to return the catalog parameter.
-{% enddoc %}
+{%- enddoc -%}
 {%- assign label = value | strip -%}
 {%- if label contains 'metaobjects' and label contains '.label' -%}
   {%- assign label = label | split: '.label' | first | split: '.' | last | replace: '_', '-' | replace: '-', ' ' | strip -%}
