@@ -845,3 +845,20 @@
     order: 1;
   }
 }
+
+#videira-store .vm-cart-payment-terms {
+  margin-block: 12px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #f6eff3;
+  color: #651242;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#videira-store .vm-cart-payment-terms strong {
+  font-weight: 600 !important;
+}
+#videira-store .vm-cart-payment-terms small {
+  display: block;
+  margin-top: 3px;
+}
