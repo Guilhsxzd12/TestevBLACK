@@ -106,6 +106,9 @@
  if fact == nil and standard_key != blank
   assign fact = product.metafields.shopify[standard_key] | default: product.selected_or_first_available_variant.metafields.shopify[standard_key]
  endif
+ if source == 'taxonomy'
+  assign fact = product.metafields.shopify[standard_key] | default: product.selected_or_first_available_variant.metafields.shopify[standard_key]
+ endif
  if field == 'region' and fact == nil
   assign fact = product.metafields.shopify.region
  endif
@@ -138,6 +141,7 @@
  {%- if sem_alcool == true or normalized_alcohol == '0' or normalized_alcohol == '0.0' or normalized_alcohol == '0,0' or normalized_alcohol contains 'sem álcool' -%}Sem álcool
  {%- elsif fact_text != blank -%}{%- assign numeric_remainder = fact_text | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' | remove: ',' | remove: '.' | strip -%}{{- fact_text -}}{%- if numeric_remainder == '' -%}%{%- endif -%}{%- endif -%}
 {%- elsif fact_text != blank -%}{{- fact_text -}}
+{%- elsif source == 'taxonomy' -%}
 {%- elsif field == 'grape' -%}
  {%- assign wine_title = product.title | downcase | replace: 'carménére', 'carménère' -%}{%- assign grape_names = 'Cabernet Sauvignon,Sauvignon Blanc,Chardonnay,Chenin Blanc,Pinot Noir,Malbec,Merlot,Syrah,Shiraz,Tannat,Tempranillo' | split: ',' -%}{%- assign separator = '' -%}
  {%- for grape in grape_names -%}{%- assign token = grape | downcase -%}{%- if wine_title contains token -%}{{- separator -}}{{- grape -}}{%- assign separator = ', ' -%}{%- endif -%}{%- endfor -%}

@@ -44,7 +44,6 @@
 #videira-store .ux-dispatch{margin-top:22px;padding-top:20px;border-top:1px solid #e9dfe5}
 #videira-store .ux-dispatch h2{font-size:23px}
 #videira-store .ux-dispatch p{font-size:13px;line-height:1.7}
-#videira-store .ux-mobile-buybar{display:none}
 #videira-store .ux-pairing-panel p{padding:18px 0;line-height:1.9}
 #videira-store .vm-footer-links{grid-template-columns:repeat(4,minmax(0,1fr))}
 #videira-store .vm-footer-layout{grid-template-columns:minmax(220px,.9fr) minmax(0,2.4fr);gap:42px}
@@ -82,10 +81,6 @@
  #videira-store .ux-case-progress{margin:18px 16px;padding:17px}
  #videira-store .ux-case-progress>div{flex-direction:column;gap:8px;font-size:12px}
  #videira-store .ux-card-type{font-size:10px;margin-block:4px}
- #videira-store .ux-mobile-buybar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e9dfe5}
- #videira-store .ux-mobile-buybar>strong{font-size:23px;color:#651242}
- #videira-store .ux-mobile-buybar>button{min-height:44px;padding:10px 22px;flex:none;font-size:12px}
- #videira-store.template-product{padding-bottom:86px!important}
  #videira-store .pd-purchase{display:flex;gap:10px}
  #videira-store .pd-purchase>.sf-button{flex:1;font-size:12px;padding-inline:12px}
  #videira-store .pd-summary h1{font-size:32px}
@@ -861,4 +856,19 @@
 #videira-store .vm-cart-payment-terms small {
   display: block;
   margin-top: 3px;
+}
+
+#videira-store :is(.pd-breadcrumb, .sf-breadcrumb) [aria-current="page"] {
+  color: #651242;
+  font-weight: 600;
+}
+#videira-store .pd-technical-row--wide {
+  grid-column: 1 / -1;
+}
+#videira-store .vm-product-card[data-product-card-link] {
+  cursor: pointer;
+}
+#videira-store [data-selected-filters][hidden],
+#videira-store [data-discovery-intro][hidden] {
+  display: none;
 }
