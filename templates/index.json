@@ -298,8 +298,8 @@
     "sparkling": {
       "type": "videira-home-shelf",
       "settings": {
-        "title": "Espumantes para brindar",
-        "subtitle": "Pequenas celebrações também merecem um bom vinho.",
+        "title": "Espumantes",
+        "subtitle": "Do aperitivo ao brinde, escolha suas borbulhas.",
         "wine_filter": "Espumante",
         "anchor": "espumantes",
         "collection": "",
@@ -307,7 +307,7 @@
         "limit": 8,
         "newest_first": false,
         "button_label": "EXPLORAR ESPUMANTES",
-        "link": "/collections/all?view=descobrir&tipo=Espumante",
+        "link": "",
         "section_background": "",
         "section_text": "",
         "custom_spacing": false,
@@ -315,6 +315,21 @@
         "padding_bottom": 32,
         "mobile_padding_top": 32,
         "mobile_padding_bottom": 32
+      }
+    },
+    "frisantes": {
+      "type": "videira-home-shelf",
+      "settings": {
+        "title": "Frisantes",
+        "subtitle": "Borbulhas suaves para servir bem gelado.",
+        "wine_filter": "Frisante",
+        "anchor": "frisantes",
+        "collection": "",
+        "manual_products": [],
+        "limit": 8,
+        "newest_first": false,
+        "button_label": "EXPLORAR FRISANTES",
+        "link": ""
       }
     },
     "pairings": {
@@ -675,16 +690,17 @@
     "benefits",
     "prices",
     "selection",
+    "wine_types",
     "videira_home_shelf_gdx3Bd",
     "videira_home_shelf_9f4LPw",
-    "wine_types",
+    "videira_home_shelf_akB7qU",
     "sparkling",
+    "frisantes",
     "pairings",
     "countries",
     "producers",
     "good_buys",
     "newest",
-    "videira_home_shelf_akB7qU",
     "origins_story",
     "brand_story"
   ]
