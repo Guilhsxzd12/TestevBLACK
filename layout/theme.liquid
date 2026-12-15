@@ -23,6 +23,7 @@
 {{ 'videira-brand.css' | asset_url | stylesheet_tag }}
 {{ 'videira-campaigns.css' | asset_url | stylesheet_tag }}
 {{ 'videira-ux.css' | asset_url | stylesheet_tag }}
+{{ 'videira-editorial.css' | asset_url | stylesheet_tag }}
 <style>
   @font-face{font-family:'Boston Angel';font-style:normal;font-weight:400;font-display:swap;src:url('{{ 'boston-angel-regular.woff' | asset_url }}') format('woff')}
   #videira-store{--wine-card-radius:{{ settings.wine_card_radius | default: 5 }}px;--wine-card-photo-height:{{ settings.wine_card_photo_height | default: 220 }}px;--videira-hover-gold:{{ settings.gold_color | default: '#B59758' }}}

@@ -21,3 +21,9 @@ Nesta revisão, as dimensões externas dos cards foram preservadas (incluindo as
 A faixa superior segue o formato estreito de informações comerciais observado na Cia do Vinho, com alternância de mensagens completas. Só foram usados os dois textos solicitados para a Videira. O rodapé recebeu uma apresentação de marca mais editorial, sem usar a localização como slogan.
 
 A confirmação de newsletter depende do retorno real do formulário nativo da Shopify. O estado de sucesso tem destaque visual e foco automático; não existe sucesso simulado antes da resposta. Nenhum aplicativo de envio foi instalado ou configurado nesta revisão.
+
+## Direção editorial da Videira
+
+O cabeçalho usa uma moldura arredondada em desktop e celular. O editor da Shopify permite desativá-la na configuração **Cabeçalho arredondado** da seção **Videira · Cabeçalho**. A busca, os menus, as ações de conta, favoritos e carrinho mantêm seus destinos.
+
+Os títulos editoriais usam Boston Angel e o texto de apoio mantém Poppins. A página inicial aplica um contorno arredondado aos banners existentes e ajusta a hierarquia dos títulos e dos botões. As imagens, os textos e os blocos permanecem configuráveis nas seções atuais.
